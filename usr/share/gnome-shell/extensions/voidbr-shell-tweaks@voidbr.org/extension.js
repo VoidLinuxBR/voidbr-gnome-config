@@ -28,9 +28,12 @@ class WorkspaceDots extends PanelMenu.Button {
         super._init(0.5, 'VoidBR Workspace Dots', true);
         this.add_style_class_name('voidbr-ws-dots');
 
+        // a caixa ocupa a altura toda da barra (como as outras ilhas); os
+        // pontos ficam centralizados dentro dela
         this._box = new St.BoxLayout({
             style_class: 'voidbr-ws-dots-box',
-            y_align: Clutter.ActorAlign.CENTER,
+            y_expand: true,
+            y_align: Clutter.ActorAlign.FILL,
         });
         this.add_child(this._box);
 
