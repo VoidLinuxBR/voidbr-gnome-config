@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: seg 23 nov 2026 02:27:18 -04
+#   Altered: ter 01 dez 2026 23:48:58 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -11,6 +11,9 @@
 #   All rights reserved.
 #
 #   ChangeLog:
+#   - v1.8 (2026-12-01): Indicador de áreas de trabalho em pontos (chave
+#     workspace-dots da voidbr-shell-tweaks), na aba Barra; ligado no Padrão
+#     VoidBR, desligado no Clássico e no Padrão GNOME.
 #   - v1.0 (2026-11-05): Versão inicial — GTK4 + PyGObject, no modelo do
 #     voidbr-xfce-tweaks. Abas Barra (Dash to Panel e voidbr-shell-tweaks),
 #     Aparência, Papel de parede (voidbr-change-gnome-wallpaper), Extensões e
@@ -96,7 +99,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
 from gi.repository import Gtk, GLib, Gio, Pango
 
-VERSAO = "1.7"
+VERSAO = "1.8"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -715,6 +718,7 @@ def valores_atuais():
         "intellihide": bool(ler(S_DTP, "intellihide")),
         "relogio2": bool(ler(S_TWEAKS, "two-line-clock")),
         "sem_visao": bool(ler(S_TWEAKS, "no-overview")),
+        "pontos_areas": bool(ler(S_TWEAKS, "workspace-dots")),
         "gtk_tema": ler(S_IFACE, "gtk-theme") or "Adwaita",
         "icones": ler(S_IFACE, "icon-theme") or "Adwaita",
         "cursor": ler(S_IFACE, "cursor-theme") or "Adwaita",
@@ -751,6 +755,7 @@ def valores_voidbr():
         "intellihide": False,
         "relogio2": True,
         "sem_visao": True,
+        "pontos_areas": True,
         "gtk_tema": valor_override(S_IFACE, "gtk-theme", "Tokyonight-Dark-Theme"),
         "icones": valor_override(S_IFACE, "icon-theme", "Tokyonight-Dark-Icons"),
         "cursor": valor_override(S_IFACE, "cursor-theme", "Adwaita"),
@@ -781,6 +786,7 @@ def valores_gnome():
         "intellihide": False,
         "relogio2": False,
         "sem_visao": False,
+        "pontos_areas": False,
         "gtk_tema": up(S_IFACE, "gtk-theme", "Adwaita"),
         "icones": up(S_IFACE, "icon-theme", "Adwaita"),
         "cursor": up(S_IFACE, "cursor-theme", "Adwaita"),
@@ -808,7 +814,8 @@ def valores_classico():
     ext = dict(v["extensoes"])
     ext[UUID_DTP] = False
     ext[UUID_DTD] = True
-    v.update({"extensoes": ext, "ilhas": False, "relogio2": False, "sem_visao": True})
+    v.update({"extensoes": ext, "ilhas": False, "relogio2": False, "sem_visao": True,
+              "pontos_areas": False})
     return v
 
 
@@ -855,6 +862,9 @@ def aplicar(v, antes):
     if mudou("relogio2"):
         gravar(S_TWEAKS, "two-line-clock", v["relogio2"])
         feito.append("relógio")
+    if mudou("pontos_areas"):
+        gravar(S_TWEAKS, "workspace-dots", v["pontos_areas"])
+        feito.append("indicador de áreas de trabalho")
     if mudou("sem_visao"):
         gravar(S_TWEAKS, "no-overview", v["sem_visao"])
         feito.append("Visão Geral no login")
@@ -1151,6 +1161,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         if settings(S_TWEAKS) is None:
             self._aviso(g, "⚠️ Schema do VoidBR Shell Tweaks não encontrado (voidbr-gnome-config).")
         self.w_relogio2 = self._chave(g, "Relógio em duas linhas", "hora em cima, data embaixo")
+        self.w_pontos = self._chave(g, "Indicador de áreas de trabalho",
+                                    "pontos numa ilha da barra; some com uma área só")
         self.w_sem_visao = self._chave(g, "Abrir na área de trabalho",
                                        "não mostra a Visão Geral depois do login (vale no próximo login)")
         return g
@@ -1325,6 +1337,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         _escolha(self.w_comprimento, COMPRIMENTOS, v["comprimento"])
         self.w_intellihide.set_active(v["intellihide"])
         self.w_relogio2.set_active(v["relogio2"])
+        if v.get("pontos_areas") is not None:
+            self.w_pontos.set_active(v["pontos_areas"])
         self.w_sem_visao.set_active(v["sem_visao"])
         for dd, ops, k in ((self.w_gtk, self.op_gtk, "gtk_tema"),
                            (self.w_icones, self.op_icones, "icones"),
@@ -1371,6 +1385,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             "comprimento": self._valor_dd(self.w_comprimento),
             "intellihide": self.w_intellihide.get_active(),
             "relogio2": self.w_relogio2.get_active(),
+            "pontos_areas": self.w_pontos.get_active(),
             "sem_visao": self.w_sem_visao.get_active(),
             "gtk_tema": self._valor_dd(self.w_gtk),
             "icones": self._valor_dd(self.w_icones),

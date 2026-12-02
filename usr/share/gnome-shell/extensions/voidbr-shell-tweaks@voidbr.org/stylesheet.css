@@ -1,0 +1,24 @@
+/* VoidBR Shell Tweaks - indicador de áreas de trabalho.
+ * Estilo básico (funciona com qualquer tema do Shell); o tema VoidBR-Tokyonight
+ * desenha a ilha em volta dos pontos. */
+.voidbr-ws-dots-box {
+  spacing: 8px;
+  padding: 0 8px;
+}
+
+.voidbr-ws-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  padding: 0;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.voidbr-ws-dot:hover {
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.voidbr-ws-dot.voidbr-ws-dot-active {
+  width: 22px;
+  background-color: -st-accent-color;
+}

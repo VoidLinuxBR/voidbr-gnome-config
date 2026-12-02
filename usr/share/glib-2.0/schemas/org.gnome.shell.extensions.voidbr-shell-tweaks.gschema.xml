@@ -11,5 +11,10 @@
       <summary>Abrir na área de trabalho</summary>
       <description>Não mostra a Visão Geral depois do login.</description>
     </key>
+    <key name="workspace-dots" type="b">
+      <default>true</default>
+      <summary>Indicador de áreas de trabalho</summary>
+      <description>Mostra as áreas de trabalho como pontos numa ilha da barra (a atual na cor de destaque).</description>
+    </key>
   </schema>
 </schemalist>

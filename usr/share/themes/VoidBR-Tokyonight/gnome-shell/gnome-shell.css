@@ -46,6 +46,7 @@
 #panel.dashtopanelMainPanel #dashtopanelTaskbar,
 #panel.dashtopanelMainPanel #panelRight,
 #panel.dashtopanelMainPanel .panel-status-indicators-box,
+#panel.dashtopanelMainPanel .voidbr-ws-dots-box,
 #panel.dashtopanelMainPanel .clock-display .clock-display-box {
   background-color: rgba(26, 27, 38, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -86,6 +87,35 @@
 #panel.dashtopanelMainPanel .panel-status-indicators-box .system-status-icon {
   background-color: transparent;
   box-shadow: none;
+}
+
+/* ilha das areas de trabalho (extensao voidbr-shell-tweaks): um ponto por area,
+ * a atual vira uma pilula na cor de destaque */
+#panel.dashtopanelMainPanel .voidbr-ws-dots-box {
+  margin-left: 8px;
+  padding: 0 14px;
+  spacing: 9px;
+}
+
+.voidbr-ws-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #565f89;
+  padding: 0;
+}
+
+.voidbr-ws-dot:hover {
+  background-color: #a9b1d6;
+}
+
+.voidbr-ws-dot.voidbr-ws-dot-active {
+  width: 22px;
+  background-color: -st-accent-color;
+}
+
+#panel.dashtopanelMainPanel .panel-button:hover > .voidbr-ws-dots-box {
+  background-color: rgba(41, 46, 66, 0.92);
 }
 
 /* ilha 4: relogio (a ilha fica na caixa de dentro do botao) */

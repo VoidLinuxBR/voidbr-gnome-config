@@ -1,16 +1,142 @@
 // VoidBR Shell Tweaks
 //   - relógio do painel em duas linhas: hora em cima, data embaixo
 //   - login abre na área de trabalho, sem a Visão Geral
+//   - indicador de áreas de trabalho em pontos (ilha própria na barra)
 //
 // Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 // Copyright (c) 2026, VoidLinuxBR Team
 // SPDX-License-Identifier: MIT
 
+import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import GObject from 'gi://GObject';
+import Meta from 'gi://Meta';
 import Pango from 'gi://Pango';
+import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+
+// --- indicador de áreas de trabalho -----------------------------------------
+// Um ponto por área; a atual vira uma pílula na cor de destaque. Clique troca de
+// área, a roda do mouse passa para a próxima/anterior e, com o mouse em cima,
+// aparece "Área N de M". Com áreas dinâmicas, a última vazia (o GNOME sempre
+// deixa uma sobrando) não conta, a não ser que seja a atual; com uma área só,
+// a ilha some.
+const WorkspaceDots = GObject.registerClass(
+class WorkspaceDots extends PanelMenu.Button {
+    _init() {
+        super._init(0.5, 'VoidBR Workspace Dots', true);
+        this.add_style_class_name('voidbr-ws-dots');
+
+        this._box = new St.BoxLayout({
+            style_class: 'voidbr-ws-dots-box',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this.add_child(this._box);
+
+        this._label = new St.Label({style_class: 'dash-label voidbr-ws-dots-label', visible: false});
+        Main.layoutManager.addTopChrome(this._label);
+
+        const wm = global.workspace_manager;
+        this._wmIds = [
+            wm.connect('notify::n-workspaces', () => this._rebuild()),
+            wm.connect('active-workspace-changed', () => this._rebuild()),
+        ];
+        this.connect('destroy', () => this._onDestroyDots());
+        this._rebuild();
+    }
+
+    // quantas áreas mostrar (sem a última vazia das áreas dinâmicas)
+    _count() {
+        const wm = global.workspace_manager;
+        let n = wm.n_workspaces;
+        const ativa = wm.get_active_workspace_index();
+        if (n < 2)
+            return n;
+        const dinamicas = Meta.prefs_get_dynamic_workspaces();
+        const ultima = wm.get_workspace_by_index(n - 1);
+        if (dinamicas && ultima && ultima.list_windows().length === 0 && ativa !== n - 1)
+            n--;
+        return n;
+    }
+
+    _rebuild() {
+        const wm = global.workspace_manager;
+        const ativa = wm.get_active_workspace_index();
+        const n = this._count();
+
+        this._box.destroy_all_children();
+        for (let i = 0; i < n; i++) {
+            const dot = new St.Button({
+                style_class: i === ativa ? 'voidbr-ws-dot voidbr-ws-dot-active' : 'voidbr-ws-dot',
+                can_focus: true,
+                track_hover: true,
+                y_align: Clutter.ActorAlign.CENTER,
+                accessible_name: `Área ${i + 1} de ${n}`,
+            });
+            dot.connect('clicked', () => {
+                wm.get_workspace_by_index(i)?.activate(global.get_current_time());
+            });
+            dot.connect('notify::hover', () => this._hoverLabel(dot, i, n));
+            this._box.add_child(dot);
+        }
+        this._label.hide();
+        // a ilha some com uma área só
+        this.visible = n > 1;
+        this.container.visible = n > 1;
+    }
+
+    _hoverLabel(dot, i, n) {
+        if (!dot.hover) {
+            this._label.hide();
+            return;
+        }
+        this._label.text = `Área ${i + 1} de ${n}`;
+        this._label.show();
+        const [x, y] = dot.get_transformed_position();
+        const [w] = dot.get_transformed_size();
+        const lw = this._label.width, lh = this._label.height;
+        // em cima da barra (embaixo da tela) ou embaixo dela (barra no topo)
+        const monitor = Main.layoutManager.findMonitorForActor(dot) ?? Main.layoutManager.primaryMonitor;
+        const acima = y > monitor.y + monitor.height / 2;
+        this._label.set_position(
+            Math.round(x + w / 2 - lw / 2),
+            Math.round(acima ? y - lh - 12 : y + dot.height + 12));
+    }
+
+    vfunc_scroll_event(event) {
+        const wm = global.workspace_manager;
+        const ativa = wm.get_active_workspace_index();
+        const n = this._count();
+        let alvo = ativa;
+        switch (event.get_scroll_direction()) {
+        case Clutter.ScrollDirection.UP:
+        case Clutter.ScrollDirection.LEFT:
+            alvo = Math.max(0, ativa - 1);
+            break;
+        case Clutter.ScrollDirection.DOWN:
+        case Clutter.ScrollDirection.RIGHT:
+            alvo = Math.min(n - 1, ativa + 1);
+            break;
+        default:
+            return Clutter.EVENT_PROPAGATE;
+        }
+        if (alvo !== ativa)
+            wm.get_workspace_by_index(alvo)?.activate(global.get_current_time());
+        return Clutter.EVENT_STOP;
+    }
+
+    _onDestroyDots() {
+        const wm = global.workspace_manager;
+        for (const id of this._wmIds)
+            wm.disconnect(id);
+        this._wmIds = [];
+        this._label?.destroy();
+        this._label = null;
+    }
+});
 
 // só a primeira ativação da sessão mexe na Visão Geral (depois de
 // desbloquear a tela, por exemplo, o enable() roda de novo)
@@ -36,6 +162,16 @@ export default class VoidBRShellTweaks extends Extension {
             else
                 this._disableTwoLineClock();
         });
+
+        if (this._settings.get_boolean('workspace-dots'))
+            this._enableWorkspaceDots();
+
+        this._dotsSettingId = this._settings.connect('changed::workspace-dots', () => {
+            if (this._settings.get_boolean('workspace-dots'))
+                this._enableWorkspaceDots();
+            else
+                this._disableWorkspaceDots();
+        });
     }
 
     disable() {
@@ -43,8 +179,13 @@ export default class VoidBRShellTweaks extends Extension {
             this._settings.disconnect(this._clockSettingId);
             this._clockSettingId = 0;
         }
+        if (this._dotsSettingId) {
+            this._settings.disconnect(this._dotsSettingId);
+            this._dotsSettingId = 0;
+        }
         this._settings = null;
 
+        this._disableWorkspaceDots();
         this._disableTwoLineClock();
         this._disableNoOverview();
     }
@@ -92,6 +233,22 @@ export default class VoidBRShellTweaks extends Extension {
             Main.layoutManager.disconnect(this._startupId);
             this._startupId = 0;
         }
+    }
+
+    // --- indicador de áreas de trabalho ---------------------------------
+    // Vai no centerBox do painel: no VoidBR o Dash to Panel mostra o centerBox
+    // logo antes da ilha das extensões (panel-element-positions do override),
+    // e fora do Dash to Panel ele fica no meio da barra do topo.
+    _enableWorkspaceDots() {
+        if (this._dots)
+            return;
+        this._dots = new WorkspaceDots();
+        Main.panel.addToStatusArea(`${this.uuid}-workspace-dots`, this._dots, 0, 'center');
+    }
+
+    _disableWorkspaceDots() {
+        this._dots?.destroy();
+        this._dots = null;
     }
 
     // --- relógio em duas linhas -----------------------------------------
