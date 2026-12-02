@@ -10,7 +10,6 @@
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
-import Meta from 'gi://Meta';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
@@ -19,11 +18,10 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 // --- indicador de áreas de trabalho -----------------------------------------
-// Um ponto por área; a atual vira uma pílula na cor de destaque. Clique troca de
+// Um ponto por área (inclusive a vazia que o GNOME deixa sobrando no fim, com
+// áreas dinâmicas); a atual vira uma pílula na cor de destaque. Clique troca de
 // área, a roda do mouse passa para a próxima/anterior e, com o mouse em cima,
-// aparece "Área N de M". Com áreas dinâmicas, a última vazia (o GNOME sempre
-// deixa uma sobrando) não conta, a não ser que seja a atual; com uma área só,
-// a ilha some.
+// aparece "Área N de M". Com uma área só, a ilha some.
 const WorkspaceDots = GObject.registerClass(
 class WorkspaceDots extends PanelMenu.Button {
     _init() {
@@ -48,18 +46,9 @@ class WorkspaceDots extends PanelMenu.Button {
         this._rebuild();
     }
 
-    // quantas áreas mostrar (sem a última vazia das áreas dinâmicas)
+    // quantas áreas mostrar: todas
     _count() {
-        const wm = global.workspace_manager;
-        let n = wm.n_workspaces;
-        const ativa = wm.get_active_workspace_index();
-        if (n < 2)
-            return n;
-        const dinamicas = Meta.prefs_get_dynamic_workspaces();
-        const ultima = wm.get_workspace_by_index(n - 1);
-        if (dinamicas && ultima && ultima.list_windows().length === 0 && ativa !== n - 1)
-            n--;
-        return n;
+        return global.workspace_manager.n_workspaces;
     }
 
     _rebuild() {

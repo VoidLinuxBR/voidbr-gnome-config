@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: ter 01 dez 2026 23:48:58 -04
+#   Altered: qua 02 dez 2026 07:05:02 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -11,6 +11,8 @@
 #   All rights reserved.
 #
 #   ChangeLog:
+#   - v1.9 (2026-12-02): Com o indicador de áreas de trabalho ligado, o
+#     Aplicar deixa o centerBox visível no Dash to Panel (onde fica a ilha).
 #   - v1.8 (2026-12-01): Indicador de áreas de trabalho em pontos (chave
 #     workspace-dots da voidbr-shell-tweaks), na aba Barra; ligado no Padrão
 #     VoidBR, desligado no Clássico e no Padrão GNOME.
@@ -99,7 +101,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
 from gi.repository import Gtk, GLib, Gio, Pango
 
-VERSAO = "1.8"
+VERSAO = "1.9"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -349,6 +351,27 @@ def dtp_gravar_monitor(chave, valor):
     for k in list(dados.keys()) + ["0"]:
         dados[k] = valor
     gravar(S_DTP, chave, json.dumps(dados, separators=(",", ":")))
+
+
+def dtp_mostrar_centerbox():
+    """O indicador de áreas de trabalho fica no centerBox: garante que ele esteja
+    visível no Dash to Panel em todos os monitores (quem já tinha a ordem dos
+    elementos gravada no próprio dconf ficaria sem a ilha)."""
+    try:
+        dados = json.loads(ler(S_DTP, "panel-element-positions") or "{}")
+    except ValueError:
+        return False
+    if not dados:
+        return False   # ainda vale o padrão do override, que já mostra o centerBox
+    mudou_algo = False
+    for elementos in dados.values():
+        for e in elementos:
+            if e.get("element") == "centerBox" and not e.get("visible"):
+                e["visible"] = True
+                mudou_algo = True
+    if mudou_algo:
+        gravar(S_DTP, "panel-element-positions", json.dumps(dados, separators=(",", ":")))
+    return mudou_algo
 
 
 def padrao_upstream(schema_id, chave):
@@ -865,6 +888,8 @@ def aplicar(v, antes):
     if mudou("pontos_areas"):
         gravar(S_TWEAKS, "workspace-dots", v["pontos_areas"])
         feito.append("indicador de áreas de trabalho")
+    if v.get("pontos_areas") and dtp_mostrar_centerbox():
+        feito.append("lugar do indicador na barra")
     if mudou("sem_visao"):
         gravar(S_TWEAKS, "no-overview", v["sem_visao"])
         feito.append("Visão Geral no login")
