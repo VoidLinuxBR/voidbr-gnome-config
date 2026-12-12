@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: qui 10 dez 2026 23:59:20 -04
+#   Altered: sáb 12 dez 2026 08:50:00 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -50,6 +50,8 @@
 #     org.gnome.Mutter.DisplayConfig, o mesmo do gdctl e das Configurações) e
 #     aplica em todos, guardando no monitors.xml. "Permitir escalas quebradas"
 #     liga o scale-monitor-framebuffer do Mutter (125%, 150%, 175%…).
+#   - v1.11 (2026-12-12): Na aba "🌐 Idioma e região" a barra de botões de baixo
+#     some (cada parte da aba tem o próprio botão; eram dois "Aplicar").
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -106,7 +108,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
 from gi.repository import Gtk, GLib, Gio, Pango
 
-VERSAO = "1.10"
+VERSAO = "1.11"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -1112,6 +1114,11 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         for b in (b_gnome, b_classico, b_voidbr, self.b_aplicar):
             linha.append(b)
         caixa.append(linha)
+        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        try:
+            voidbr_regiao_aba.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
+        except (NameError, AttributeError):
+            pass  # sem a aba, ou voidbr-utils antigo
 
         self.fav_voidbr = False   # vira True com Padrão VoidBR/Clássico, até o Aplicar
         self.recarregar()
