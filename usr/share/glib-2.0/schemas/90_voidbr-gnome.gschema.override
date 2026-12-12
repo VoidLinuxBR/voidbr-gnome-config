@@ -20,8 +20,6 @@ show-battery-percentage=true
 [org.gnome.desktop.wm.preferences]
 button-layout='appmenu:minimize,maximize,close'
 
-[org.gnome.desktop.input-sources]
-sources=[('xkb', 'br'), ('xkb', 'us')]
 
 [org.gnome.desktop.background]
 picture-uri='file:///usr/share/backgrounds/voidbr/voidbr-wallpaper.avif'

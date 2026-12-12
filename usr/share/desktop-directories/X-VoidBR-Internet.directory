@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-internet da grade de apps do GNOME (voidbr-gnome-config)
+Name=Internet
+Name[en]=Internet
+Name[es]=Internet
+Name[fr]=Internet
+Name[it]=Internet
+Name[de]=Internet
+Name[ru]=Интернет
+Name[ja]=インターネット
+Name[ko]=인터넷
+Name[zh_CN]=互联网
+Name[zh_TW]=網際網路
+Icon=folder

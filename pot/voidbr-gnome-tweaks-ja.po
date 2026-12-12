@@ -1,0 +1,789 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-gnome-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-gnome-tweaks\n"
+"POT-Creation-Date: 2026-12-12 09:08-0400\n"
+"PO-Revision-Date: 2026-12-12 09:08-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ja <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-gnome-tweaks:169
+msgid "barra única com apps, bandeja e relógio"
+msgstr "アプリ・トレイ・時計をまとめた 1 本のバー"
+
+#: usr/bin/voidbr-gnome-tweaks:170
+msgid "dock embaixo, com a barra do GNOME no topo (Clássico)"
+msgstr "下にドック、上に GNOME のバー（クラシック）"
+
+#: usr/bin/voidbr-gnome-tweaks:171
+msgid "carrega o tema do Shell (ilhas)"
+msgstr "Shell のテーマ（アイランド）を読み込みます"
+
+#: usr/bin/voidbr-gnome-tweaks:172
+msgid "relógio em 2 linhas e login sem Visão Geral"
+msgstr "2 行の時計と、アクティビティ画面なしのログイン"
+
+#: usr/bin/voidbr-gnome-tweaks:174
+msgid "ícones de bandeja dos apps"
+msgstr "アプリのトレイアイコン"
+
+#: usr/bin/voidbr-gnome-tweaks:175
+msgid "lista de extensões no painel"
+msgstr "パネルに拡張機能の一覧"
+
+#: usr/bin/voidbr-gnome-tweaks:176
+msgid "integração com o celular (KDE Connect)"
+msgstr "スマートフォン連携（KDE Connect）"
+
+#: usr/bin/voidbr-gnome-tweaks:177
+msgid "mosaico de janelas"
+msgstr "ウィンドウのタイル表示"
+
+#: usr/bin/voidbr-gnome-tweaks:184
+msgid "ferramentas da distro (apps chili-*, voidbr-*)"
+msgstr "ディストリビューションのツール（chili-*、voidbr-* アプリ）"
+
+#: usr/bin/voidbr-gnome-tweaks:185
+msgid "navegador, e-mail, mensagens"
+msgstr "ブラウザー、メール、メッセージ"
+
+#: usr/bin/voidbr-gnome-tweaks:186
+msgid "Escritório"
+msgstr "オフィス"
+
+#: usr/bin/voidbr-gnome-tweaks:186
+msgid "documentos, planilhas, calendário"
+msgstr "文書、表計算、カレンダー"
+
+#: usr/bin/voidbr-gnome-tweaks:187
+msgid "Gráficos"
+msgstr "グラフィックス"
+
+#: usr/bin/voidbr-gnome-tweaks:187
+msgid "imagens, desenho, digitalização"
+msgstr "画像、描画、スキャン"
+
+#: usr/bin/voidbr-gnome-tweaks:188
+msgid "Multimídia"
+msgstr "マルチメディア"
+
+#: usr/bin/voidbr-gnome-tweaks:188
+msgid "música, vídeos, câmera"
+msgstr "音楽、動画、カメラ"
+
+#: usr/bin/voidbr-gnome-tweaks:189
+msgid "Desenvolvimento"
+msgstr "開発"
+
+#: usr/bin/voidbr-gnome-tweaks:189
+msgid "editores e IDEs"
+msgstr "エディターと IDE"
+
+#: usr/bin/voidbr-gnome-tweaks:190
+msgid "Jogos"
+msgstr "ゲーム"
+
+#: usr/bin/voidbr-gnome-tweaks:191
+msgid "Utilitários"
+msgstr "ユーティリティ"
+
+#: usr/bin/voidbr-gnome-tweaks:191
+msgid "calculadora, caracteres, relógios"
+msgstr "電卓、文字、時計"
+
+#: usr/bin/voidbr-gnome-tweaks:192
+msgid "Sistema"
+msgstr "システム"
+
+#: usr/bin/voidbr-gnome-tweaks:192
+msgid "terminal, configurações, monitor"
+msgstr "端末、設定、モニター"
+
+#: usr/bin/voidbr-gnome-tweaks:221
+msgid "⬇️ Embaixo"
+msgstr "⬇️ 下"
+
+#: usr/bin/voidbr-gnome-tweaks:221
+msgid "⬆️ Em cima"
+msgstr "⬆️ 上"
+
+#: usr/bin/voidbr-gnome-tweaks:222
+msgid "⬅️ Esquerda"
+msgstr "⬅️ 左"
+
+#: usr/bin/voidbr-gnome-tweaks:222
+msgid "➡️ Direita"
+msgstr "➡️ 右"
+
+#: usr/bin/voidbr-gnome-tweaks:223
+msgid "Dinâmico (do tamanho do conteúdo)"
+msgstr "可変（内容に合わせる）"
+
+#: usr/bin/voidbr-gnome-tweaks:223
+msgid "Tela inteira"
+msgstr "画面全体"
+
+#: usr/bin/voidbr-gnome-tweaks:224
+msgid "🌙 Escuro"
+msgstr "🌙 ダーク"
+
+#: usr/bin/voidbr-gnome-tweaks:224
+msgid "☀️ Claro"
+msgstr "☀️ ライト"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🔵 Azul"
+msgstr "🔵 青"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🩵 Turquesa"
+msgstr "🩵 ティール"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🟢 Verde"
+msgstr "🟢 緑"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🟡 Amarelo"
+msgstr "🟡 黄"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🟠 Laranja"
+msgstr "🟠 オレンジ"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🔴 Vermelho"
+msgstr "🔴 赤"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "🩷 Rosa"
+msgstr "🩷 ピンク"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "🟣 Roxo"
+msgstr "🟣 紫"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "⚪ Ardósia"
+msgstr "⚪ スレート"
+
+#: usr/bin/voidbr-gnome-tweaks:228
+msgid "Direita: – □ ✕"
+msgstr "右: – □ ✕"
+
+#: usr/bin/voidbr-gnome-tweaks:229
+msgid "Direita: só ✕ (padrão GNOME)"
+msgstr "右: ✕ のみ（GNOME の既定）"
+
+#: usr/bin/voidbr-gnome-tweaks:230
+msgid "Esquerda: ✕ – □ (estilo Mac)"
+msgstr "左: ✕ – □（Mac 風）"
+
+#: usr/bin/voidbr-gnome-tweaks:550
+msgid "voidbr-change-gnome-wallpaper não está instalado."
+msgstr "voidbr-change-gnome-wallpaper がインストールされていません。"
+
+#: usr/bin/voidbr-gnome-tweaks:556
+#, python-format
+msgid "falha ao chamar o pkexec: %s"
+msgstr "pkexec を呼び出せませんでした: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:558
+msgid "papel de parede gravado"
+msgstr "壁紙を保存しました"
+
+#: usr/bin/voidbr-gnome-tweaks:560
+msgid "senha cancelada: papel de parede não foi gravado"
+msgstr "パスワードがキャンセルされたため、壁紙は保存されていません"
+
+#: usr/bin/voidbr-gnome-tweaks:561
+msgid "erro ao gravar o papel de parede"
+msgstr "壁紙の保存中にエラーが発生しました"
+
+#: usr/bin/voidbr-gnome-tweaks:725
+msgid "o GNOME não respondeu (DisplayConfig)"
+msgstr "GNOME が応答しませんでした（DisplayConfig）"
+
+#: usr/bin/voidbr-gnome-tweaks:891 usr/bin/voidbr-gnome-tweaks:1602
+msgid "extensões"
+msgstr "拡張機能"
+
+#: usr/bin/voidbr-gnome-tweaks:903
+msgid "posição da barra"
+msgstr "バーの位置"
+
+#: usr/bin/voidbr-gnome-tweaks:906
+msgid "tamanho da barra"
+msgstr "バーのサイズ"
+
+#: usr/bin/voidbr-gnome-tweaks:910
+msgid "comprimento da barra"
+msgstr "バーの長さ"
+
+#: usr/bin/voidbr-gnome-tweaks:913
+msgid "esconder a barra"
+msgstr "バーを隠す"
+
+#: usr/bin/voidbr-gnome-tweaks:916
+msgid "relógio"
+msgstr "時計"
+
+#: usr/bin/voidbr-gnome-tweaks:919
+msgid "indicador de áreas de trabalho"
+msgstr "ワークスペースの表示"
+
+#: usr/bin/voidbr-gnome-tweaks:921
+msgid "lugar do indicador na barra"
+msgstr "バー上の表示の位置"
+
+#: usr/bin/voidbr-gnome-tweaks:924 usr/bin/voidbr-gnome-tweaks:1602
+msgid "Visão Geral no login"
+msgstr "ログイン時のアクティビティ画面"
+
+#: usr/bin/voidbr-gnome-tweaks:928
+msgid "ícones"
+msgstr "アイコン"
+
+#: usr/bin/voidbr-gnome-tweaks:931
+msgid "cor de destaque"
+msgstr "アクセントカラー"
+
+#: usr/bin/voidbr-gnome-tweaks:933
+msgid "fonte mono"
+msgstr "等幅フォント"
+
+#: usr/bin/voidbr-gnome-tweaks:934
+msgid "botões da janela"
+msgstr "ウィンドウのボタン"
+
+#: usr/bin/voidbr-gnome-tweaks:942
+msgid "escalas quebradas "
+msgstr "小数倍率 "
+
+#: usr/bin/voidbr-gnome-tweaks:946
+#, python-format
+msgid "escala da interface (%s)"
+msgstr "画面の拡大率（%s）"
+
+#: usr/bin/voidbr-gnome-tweaks:948
+#, python-format
+msgid "⚠️ escala não mudou: %s"
+msgstr "⚠️ 拡大率は変わりませんでした: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:953
+msgid "serviço do GSConnect"
+msgstr "GSConnect のサービス"
+
+#: usr/bin/voidbr-gnome-tweaks:956
+msgid "mosaico do Forge"
+msgstr "Forge のタイル表示"
+
+#: usr/bin/voidbr-gnome-tweaks:965
+msgid "ordem da grade"
+msgstr "グリッドの並び順"
+
+#: usr/bin/voidbr-gnome-tweaks:969
+msgid "favoritos do VoidBR na barra"
+msgstr "バーの VoidBR のお気に入り"
+
+#: usr/bin/voidbr-gnome-tweaks:1028
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "文字を小さく (Ctrl -)"
+
+#: usr/bin/voidbr-gnome-tweaks:1029
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "標準サイズ (Ctrl 0)"
+
+#: usr/bin/voidbr-gnome-tweaks:1030
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "文字を大きく (Ctrl +)"
+
+#: usr/bin/voidbr-gnome-tweaks:1038
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ このアプリについて / クレジット"
+
+#: usr/bin/voidbr-gnome-tweaks:1061
+msgid "🛠️ VoidBR GNOME Tweaks"
+msgstr "🛠️ VoidBR GNOME Tweaks"
+
+#: usr/bin/voidbr-gnome-tweaks:1064
+msgid "Barra em ilhas, aparência, papel de parede, categorias, extensões e tempo do login"
+msgstr "アイランド型バー、外観、壁紙、カテゴリー、拡張機能、ログイン時間"
+
+#: usr/bin/voidbr-gnome-tweaks:1073
+msgid "🧱 Barra"
+msgstr "🧱 バー"
+
+#: usr/bin/voidbr-gnome-tweaks:1074
+msgid "🎨 Aparência"
+msgstr "🎨 外観"
+
+#: usr/bin/voidbr-gnome-tweaks:1075
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ 壁紙"
+
+#: usr/bin/voidbr-gnome-tweaks:1076
+msgid "📁 Categorias"
+msgstr "📁 カテゴリー"
+
+#: usr/bin/voidbr-gnome-tweaks:1077
+msgid "🧩 Extensões"
+msgstr "🧩 拡張機能"
+
+#: usr/bin/voidbr-gnome-tweaks:1078
+msgid "⏱️ Diagnóstico"
+msgstr "⏱️ 診断"
+
+#: usr/bin/voidbr-gnome-tweaks:1090
+msgid "🌐 Idioma e região"
+msgstr "🌐 言語と地域"
+
+#: usr/bin/voidbr-gnome-tweaks:1095
+#, python-format
+msgid "aba Idioma e região desligada: %s"
+msgstr "「言語と地域」タブを無効化: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1108
+msgid "🔐 Tela de login"
+msgstr "🔐 ログイン画面"
+
+#: usr/bin/voidbr-gnome-tweaks:1114
+#, python-format
+msgid "aba Tela de login desligada: %s"
+msgstr "ログイン画面タブを無効化: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1124
+msgid "🔵 Padrão GNOME"
+msgstr "🔵 GNOME の既定"
+
+#: usr/bin/voidbr-gnome-tweaks:1127
+msgid "🧭 Clássico (Dash to Dock)"
+msgstr "🧭 クラシック（Dash to Dock）"
+
+#: usr/bin/voidbr-gnome-tweaks:1130
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ VoidBR の既定"
+
+#: usr/bin/voidbr-gnome-tweaks:1133
+msgid "✅ Aplicar"
+msgstr "✅ 適用"
+
+#: usr/bin/voidbr-gnome-tweaks:1222
+msgid "Barra (Dash to Panel)"
+msgstr "バー（Dash to Panel）"
+
+#: usr/bin/voidbr-gnome-tweaks:1224
+msgid "⚠️ Dash to Panel não instalado: instale o pacote voidbr-gnome-shell-extension-dash-to-panel."
+msgstr "⚠️ Dash to Panel がインストールされていません。voidbr-gnome-shell-extension-dash-to-panel パッケージをインストールしてください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1226
+msgid "Barra em ilhas"
+msgstr "アイランド型バー"
+
+#: usr/bin/voidbr-gnome-tweaks:1227
+msgid "apps, extensões, bandeja e relógio separados (tema VoidBR-Tokyonight)"
+msgstr "アプリ・拡張機能・トレイ・時計を分けて表示（テーマ VoidBR-Tokyonight）"
+
+#: usr/bin/voidbr-gnome-tweaks:1228
+msgid "Posição"
+msgstr "位置"
+
+#: usr/bin/voidbr-gnome-tweaks:1229
+msgid "Tamanho da barra"
+msgstr "バーのサイズ"
+
+#: usr/bin/voidbr-gnome-tweaks:1230
+msgid "Comprimento"
+msgstr "長さ"
+
+#: usr/bin/voidbr-gnome-tweaks:1231
+msgid "Esconder a barra automaticamente"
+msgstr "バーを自動的に隠す"
+
+#: usr/bin/voidbr-gnome-tweaks:1232
+msgid "a barra some quando uma janela encosta nela"
+msgstr "ウィンドウが触れるとバーが隠れます"
+
+#: usr/bin/voidbr-gnome-tweaks:1235
+msgid "⚠️ Schema do VoidBR Shell Tweaks não encontrado (voidbr-gnome-config)."
+msgstr "⚠️ VoidBR Shell Tweaks のスキーマが見つかりません（voidbr-gnome-config）。"
+
+#: usr/bin/voidbr-gnome-tweaks:1236
+msgid "Relógio em duas linhas"
+msgstr "2 行の時計"
+
+#: usr/bin/voidbr-gnome-tweaks:1236
+msgid "hora em cima, data embaixo"
+msgstr "上に時刻、下に日付"
+
+#: usr/bin/voidbr-gnome-tweaks:1237
+msgid "Indicador de áreas de trabalho"
+msgstr "ワークスペースの表示"
+
+#: usr/bin/voidbr-gnome-tweaks:1238
+msgid "pontos numa ilha da barra; some com uma área só"
+msgstr "バーのアイランドに点で表示。ワークスペースが 1 つなら隠れます"
+
+#: usr/bin/voidbr-gnome-tweaks:1239
+msgid "Abrir na área de trabalho"
+msgstr "デスクトップで開始"
+
+#: usr/bin/voidbr-gnome-tweaks:1240
+msgid "não mostra a Visão Geral depois do login (vale no próximo login)"
+msgstr "ログイン後にアクティビティ画面を表示しません（次回のログインから有効）"
+
+#: usr/bin/voidbr-gnome-tweaks:1244
+msgid "Tema"
+msgstr "テーマ"
+
+#: usr/bin/voidbr-gnome-tweaks:1248
+msgid "Tema dos apps (GTK3)"
+msgstr "アプリのテーマ（GTK3）"
+
+#: usr/bin/voidbr-gnome-tweaks:1249
+msgid "os apps GTK4/libadwaita seguem só o estilo e a cor de destaque"
+msgstr "GTK4/libadwaita のアプリはスタイルとアクセントカラーだけに従います"
+
+#: usr/bin/voidbr-gnome-tweaks:1250
+msgid "Ícones"
+msgstr "アイコン"
+
+#: usr/bin/voidbr-gnome-tweaks:1251
+msgid "Cursor"
+msgstr "カーソル"
+
+#: usr/bin/voidbr-gnome-tweaks:1252
+msgid "Cores"
+msgstr "色"
+
+#: usr/bin/voidbr-gnome-tweaks:1253
+msgid "Estilo"
+msgstr "スタイル"
+
+#: usr/bin/voidbr-gnome-tweaks:1254
+msgid "Cor de destaque"
+msgstr "アクセントカラー"
+
+#: usr/bin/voidbr-gnome-tweaks:1255
+msgid "a mesma de Configurações › Aparência"
+msgstr "設定 › 外観 と同じ"
+
+#: usr/bin/voidbr-gnome-tweaks:1256
+msgid "Fontes e janelas"
+msgstr "フォントとウィンドウ"
+
+#: usr/bin/voidbr-gnome-tweaks:1257
+msgid "Fonte da interface"
+msgstr "画面のフォント"
+
+#: usr/bin/voidbr-gnome-tweaks:1258
+msgid "Fonte monoespaçada"
+msgstr "等幅フォント"
+
+#: usr/bin/voidbr-gnome-tweaks:1259
+msgid "Botões da janela"
+msgstr "ウィンドウのボタン"
+
+#: usr/bin/voidbr-gnome-tweaks:1260
+msgid "Tamanho"
+msgstr "サイズ"
+
+#: usr/bin/voidbr-gnome-tweaks:1261
+msgid "Escala da interface"
+msgstr "インターフェースの倍率"
+
+#: usr/bin/voidbr-gnome-tweaks:1262
+msgid "Aumenta tudo na tela (útil em telas de alta resolução). Só aparecem as escalas que todos os seus monitores aceitam; vale para todos."
+msgstr "画面全体を大きくします（高解像度の画面で便利です）。すべてのモニターが対応する拡大率だけが表示され、すべてに適用されます。"
+
+#: usr/bin/voidbr-gnome-tweaks:1265
+msgid "Permitir escalas quebradas (125%, 150%…)"
+msgstr "小数倍率を許可（125%、150%…）"
+
+#: usr/bin/voidbr-gnome-tweaks:1266
+msgid "Recurso do GNOME ainda experimental. Depois de ligar e Aplicar, as escalas novas entram na lista (se não entrarem, saia e entre de novo). Apps antigos (X11) podem ficar um pouco borrados."
+msgstr "GNOME のまだ実験的な機能です。オンにして適用すると新しい拡大率が一覧に加わります（加わらない場合はログアウトしてもう一度ログインしてください）。古いアプリ（X11）は少しぼやけることがあります。"
+
+#: usr/bin/voidbr-gnome-tweaks:1276
+msgid "— o GNOME não informou (rodando fora do GNOME?) —"
+msgstr "— GNOME から情報がありません（GNOME 外で実行中？）—"
+
+#: usr/bin/voidbr-gnome-tweaks:1280
+msgid " (atual)"
+msgstr "（現在）"
+
+#: usr/bin/voidbr-gnome-tweaks:1295
+msgid "Slideshow (voidbr-change-gnome-wallpaper)"
+msgstr "スライドショー（voidbr-change-gnome-wallpaper）"
+
+#: usr/bin/voidbr-gnome-tweaks:1297
+msgid "⚠️ voidbr-change-gnome-wallpaper não instalado."
+msgstr "⚠️ voidbr-change-gnome-wallpaper がインストールされていません。"
+
+#: usr/bin/voidbr-gnome-tweaks:1298
+msgid "Trocar o papel de parede sozinho"
+msgstr "壁紙を自動的に切り替える"
+
+#: usr/bin/voidbr-gnome-tweaks:1299 usr/bin/voidbr-gnome-tweaks:1609
+msgid "Pasta das imagens"
+msgstr "画像のフォルダー"
+
+#: usr/bin/voidbr-gnome-tweaks:1302
+msgid "📂 Escolher…"
+msgstr "📂 選択…"
+
+#: usr/bin/voidbr-gnome-tweaks:1308
+msgid "Intervalo"
+msgstr "間隔"
+
+#: usr/bin/voidbr-gnome-tweaks:1309
+msgid "Papel fixo"
+msgstr "固定の壁紙"
+
+#: usr/bin/voidbr-gnome-tweaks:1310
+msgid "Imagem"
+msgstr "画像"
+
+#: usr/bin/voidbr-gnome-tweaks:1310
+msgid "com uma imagem escolhida, o slideshow fica parado nela"
+msgstr "画像を選ぶと、スライドショーはその画像で止まります"
+
+#: usr/bin/voidbr-gnome-tweaks:1313
+msgid "🖼️ Escolher…"
+msgstr "🖼️ 選択…"
+
+#: usr/bin/voidbr-gnome-tweaks:1315
+msgid "Sem papel fixo"
+msgstr "固定の壁紙なし"
+
+#: usr/bin/voidbr-gnome-tweaks:1321
+msgid "🔒 Esta aba grava em /etc: ao aplicar, o sistema pede a sua senha."
+msgstr "🔒 このタブは /etc に書き込みます。適用するとパスワードを求められます。"
+
+#: usr/bin/voidbr-gnome-tweaks:1325
+msgid "Grade de apps"
+msgstr "アプリグリッド"
+
+#: usr/bin/voidbr-gnome-tweaks:1327
+msgid "⚠️ Schema org.gnome.desktop.app-folders não encontrado (gsettings-desktop-schemas)."
+msgstr "⚠️ スキーマ org.gnome.desktop.app-folders が見つかりません（gsettings-desktop-schemas）。"
+
+#: usr/bin/voidbr-gnome-tweaks:1329
+msgid "Organizar apps por categoria"
+msgstr "アプリをカテゴリー別に整理"
+
+#: usr/bin/voidbr-gnome-tweaks:1330
+msgid "desligado: volta às pastas do GNOME (Sistema e Utilitários)"
+msgstr "オフ: GNOME のフォルダー（システム、ユーティリティ）に戻します"
+
+#: usr/bin/voidbr-gnome-tweaks:1331
+msgid "Categorias"
+msgstr "カテゴリー"
+
+#: usr/bin/voidbr-gnome-tweaks:1340
+msgid "Ordem"
+msgstr "並び順"
+
+#: usr/bin/voidbr-gnome-tweaks:1341
+msgid "Colocar as categorias no início da grade"
+msgstr "カテゴリーをグリッドの先頭に置く"
+
+#: usr/bin/voidbr-gnome-tweaks:1342
+msgid "reorganiza a grade: categorias primeiro, na ordem acima, e os outros apps em ordem alfabética"
+msgstr "グリッドを並べ替えます。先に上の順でカテゴリー、その後にほかのアプリを五十音（アルファベット）順で"
+
+#: usr/bin/voidbr-gnome-tweaks:1344
+msgid "Pasta vazia não aparece. Para renomear uma pasta ou mover um app para dentro/fora dela, use a própria grade do GNOME."
+msgstr "空のフォルダーは表示されません。フォルダーの名前変更やアプリの出し入れは、GNOME のグリッドで行ってください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1362
+msgid "Extensões ligadas"
+msgstr "有効な拡張機能"
+
+#: usr/bin/voidbr-gnome-tweaks:1366
+#, python-format
+msgid "%s — não instalada"
+msgstr "%s — 未インストール"
+
+#: usr/bin/voidbr-gnome-tweaks:1369
+msgid "Dentro das extensões"
+msgstr "拡張機能の中"
+
+#: usr/bin/voidbr-gnome-tweaks:1370
+msgid "GSConnect: serviço ligado"
+msgstr "GSConnect: サービスをオン"
+
+#: usr/bin/voidbr-gnome-tweaks:1371
+msgid "desligado: o botão aparece nas configurações rápidas, mas não procura celulares"
+msgstr "オフ: クイック設定にボタンは出ますが、スマートフォンを探しません"
+
+#: usr/bin/voidbr-gnome-tweaks:1372
+msgid "Forge: mosaico ligado"
+msgstr "Forge: タイル表示をオン"
+
+#: usr/bin/voidbr-gnome-tweaks:1373
+msgid "desligado: as janelas ficam soltas, como no GNOME normal"
+msgstr "オフ: 通常の GNOME と同じく、ウィンドウは自由に配置されます"
+
+#: usr/bin/voidbr-gnome-tweaks:1374
+msgid "🧩 Gerenciar extensões…"
+msgstr "🧩 拡張機能を管理…"
+
+#: usr/bin/voidbr-gnome-tweaks:1381
+msgid "Tempo do login"
+msgstr "ログイン時間"
+
+#: usr/bin/voidbr-gnome-tweaks:1388
+msgid "🔄 Atualizar"
+msgstr "🔄 更新"
+
+#: usr/bin/voidbr-gnome-tweaks:1389
+msgid "🧪 Medir extensões uma a uma"
+msgstr "🧪 拡張機能を 1 つずつ計測"
+
+#: usr/bin/voidbr-gnome-tweaks:1390
+msgid "📄 Abrir log da sessão"
+msgstr "📄 セッションのログを開く"
+
+#: usr/bin/voidbr-gnome-tweaks:1396
+msgid "“Medir extensões uma a uma”: a cada login uma extensão fica ligada sozinha. Saia e entre na sessão e clique de novo até aparecer a tabela; no fim as suas extensões voltam sozinhas."
+msgstr "「拡張機能を 1 つずつ計測」: ログインのたびに拡張機能が 1 つだけ有効になります。ログアウトしてログインし、表が出るまでもう一度クリックしてください。最後に拡張機能は自動で元に戻ります。"
+
+#: usr/bin/voidbr-gnome-tweaks:1502
+msgid "— nenhum (slideshow) —"
+msgstr "— なし（スライドショー）—"
+
+#: usr/bin/voidbr-gnome-tweaks:1508
+msgid "✔ Configurações atuais carregadas."
+msgstr "✔ 現在の設定を読み込みました。"
+
+#: usr/bin/voidbr-gnome-tweaks:1523
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ VoidBR の既定値を読み込みました。✅ 適用 をクリックしてください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1532
+msgid "Dash to Dock não está instalado"
+msgstr "Dash to Dock がインストールされていません"
+
+#: usr/bin/voidbr-gnome-tweaks:1533
+msgid "Instale o Dash to Dock pelo Extension Manager (botão 🧩 Gerenciar extensões…, na aba Extensões) e clique de novo em 🧭 Clássico."
+msgstr "Extension Manager で Dash to Dock をインストールし（拡張機能タブの 🧩 拡張機能を管理… ボタン）、もう一度 🧭 クラシック をクリックしてください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1541
+msgid "🧭 Visual Clássico carregado (barra do GNOME no topo + Dash to Dock). Clique em ✅ Aplicar."
+msgstr "🧭 クラシックの見た目を読み込みました（上に GNOME のバー + Dash to Dock）。✅ 適用 をクリックしてください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1545
+msgid "Carregar o padrão do GNOME?"
+msgstr "GNOME の既定を読み込みますか？"
+
+#: usr/bin/voidbr-gnome-tweaks:1546
+msgid ""
+"Barra no topo (Dash to Panel desligado), tema Adwaita, destaque azul, relógio de uma linha, Visão Geral no login, pastas do GNOME na grade de apps e nenhuma extensão ligada.\n"
+"\n"
+"Nada é gravado até você clicar em ✅ Aplicar. O papel de parede não muda."
+msgstr ""
+"上にバー（Dash to Panel はオフ）、Adwaita テーマ、青のアクセント、1 行の時計、ログイン時のアクティビティ画面、アプリグリッドに GNOME のフォルダー、拡張機能はすべてオフ。\n"
+"\n"
+"✅ 適用 をクリックするまで何も保存されません。壁紙は変わりません。"
+
+#: usr/bin/voidbr-gnome-tweaks:1550
+msgid "Cancelar"
+msgstr "キャンセル"
+
+#: usr/bin/voidbr-gnome-tweaks:1550
+msgid "Carregar"
+msgstr "読み込む"
+
+#: usr/bin/voidbr-gnome-tweaks:1559
+msgid "🔵 Valores padrão do GNOME carregados. Clique em ✅ Aplicar."
+msgstr "🔵 GNOME の既定値を読み込みました。✅ 適用 をクリックしてください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1577
+msgid "🔒 Gravando o papel de parede (pode pedir senha)…"
+msgstr "🔒 壁紙を保存しています（パスワードを求められることがあります）…"
+
+#: usr/bin/voidbr-gnome-tweaks:1590
+msgid "papel de parede"
+msgstr "壁紙"
+
+#: usr/bin/voidbr-gnome-tweaks:1593
+#, python-format
+msgid " — o resto foi aplicado: %s."
+msgstr " — ほかは適用しました: %s。"
+
+#: usr/bin/voidbr-gnome-tweaks:1599
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ 変更はありません。"
+
+#: usr/bin/voidbr-gnome-tweaks:1603
+msgid " Algumas mudanças valem no próximo login."
+msgstr " 一部の変更は次回のログインから有効です。"
+
+#: usr/bin/voidbr-gnome-tweaks:1604
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr "✅ 適用しました: %s。"
+
+#: usr/bin/voidbr-gnome-tweaks:1625
+msgid "Papel de parede fixo"
+msgstr "固定の壁紙"
+
+#: usr/bin/voidbr-gnome-tweaks:1626
+msgid "Imagens"
+msgstr "画像"
+
+#: usr/bin/voidbr-gnome-tweaks:1651
+msgid "⚠️ Extension Manager não está instalado."
+msgstr "⚠️ Extension Manager がインストールされていません。"
+
+#: usr/bin/voidbr-gnome-tweaks:1655
+msgid "voidbr-gnome-diag não encontrado (voidbr-gnome-config)."
+msgstr "voidbr-gnome-diag が見つかりません（voidbr-gnome-config）。"
+
+#: usr/bin/voidbr-gnome-tweaks:1661
+#, python-format
+msgid "erro ao rodar voidbr-gnome-diag: %s"
+msgstr "voidbr-gnome-diag の実行中にエラー: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1674
+#, python-format
+msgid "⚠️ Log não encontrado: %s"
+msgstr "⚠️ ログが見つかりません: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1710
+msgid ""
+"Ajustes do GNOME do VoidBR:\n"
+"barra em ilhas, aparência, papel de parede,\n"
+"categorias, extensões e tempo do login."
+msgstr ""
+"VoidBR の GNOME 調整:\n"
+"アイランド型バー、外観、壁紙、\n"
+"カテゴリー、拡張機能、ログイン時間。"
+
+#: usr/bin/voidbr-gnome-tweaks:1739
+msgid ""
+"Uso: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+"                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"
+msgstr ""
+"使い方: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+"                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"
+
+#: usr/bin/voidbr-gnome-tweaks:1744
+msgid "Dash to Dock não está instalado: instale pelo Extension Manager."
+msgstr "Dash to Dock がインストールされていません。Extension Manager でインストールしてください。"
+
+#: usr/bin/voidbr-gnome-tweaks:1749
+msgid "Aplicado: "
+msgstr "適用しました: "
+
+#: usr/bin/voidbr-gnome-tweaks:1749
+msgid "nada mudou"
+msgstr "変更なし"

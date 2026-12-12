@@ -1,0 +1,95 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-gnome-diag package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-gnome-diag\n"
+"POT-Creation-Date: 2026-12-12 09:08-0400\n"
+"PO-Revision-Date: 2026-12-12 09:08-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: none\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: usr/bin/voidbr-gnome-diag:69
+msgid "Não achei os horários do login. Saia, entre na sessão e rode de novo."
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:73
+msgid "Login atual"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:74
+msgid "sessão iniciada:"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:75
+msgid "GNOME Shell iniciando:"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:76
+msgid "área de trabalho pronta:"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:77
+msgid "total: %.1f s"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:80 usr/bin/voidbr-gnome-diag:82
+msgid "extensões: %s"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:80 usr/bin/voidbr-gnome-diag:148
+msgid "desligadas"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:82
+msgid "ligadas"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:105
+msgid "Teste iniciado: %s extensões para medir."
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:106 usr/bin/voidbr-gnome-diag:125
+msgid "Saia e entre na sessão, depois rode de novo: voidbr-gnome-diag teste"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:112
+msgid "Não consegui medir este login. Saia, entre na sessão e rode de novo."
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:116 usr/bin/voidbr-gnome-diag:135
+msgid "nenhuma extensão"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:117
+msgid "medido: %s -> %s s"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:124
+msgid "próxima: %s (faltam %s depois dela)"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:134
+msgid "Resultado (cada extensão sozinha)"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:138
+msgid "Extensões restauradas. Saia e entre na sessão para voltar ao normal."
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:148 usr/bin/voidbr-gnome-diag:152
+msgid "Extensões %s. Saia e entre na sessão, depois rode: voidbr-gnome-diag"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:152
+msgid "religadas"
+msgstr ""
+
+#: usr/bin/voidbr-gnome-diag:155
+msgid "Uso:"
+msgstr ""

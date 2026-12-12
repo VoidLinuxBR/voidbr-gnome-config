@@ -8,6 +8,7 @@
 // SPDX-License-Identifier: MIT
 
 import Clutter from 'gi://Clutter';
+import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import GObject from 'gi://GObject';
 import Pango from 'gi://Pango';
@@ -15,7 +16,7 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
-import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 // --- indicador de áreas de trabalho -----------------------------------------
 // Um ponto por área (inclusive a vazia que o GNOME deixa sobrando no fim, com
@@ -66,7 +67,7 @@ class WorkspaceDots extends PanelMenu.Button {
                 can_focus: true,
                 track_hover: true,
                 y_align: Clutter.ActorAlign.CENTER,
-                accessible_name: `Área ${i + 1} de ${n}`,
+                accessible_name: _('Área %d de %d').format(i + 1, n),
             });
             dot.connect('clicked', () => {
                 wm.get_workspace_by_index(i)?.activate(global.get_current_time());
@@ -85,7 +86,7 @@ class WorkspaceDots extends PanelMenu.Button {
             this._label.hide();
             return;
         }
-        this._label.text = `Área ${i + 1} de ${n}`;
+        this._label.text = _('Área %d de %d').format(i + 1, n);
         this._label.show();
         const [x, y] = dot.get_transformed_position();
         const [w] = dot.get_transformed_size();
@@ -250,6 +251,9 @@ export default class VoidBRShellTweaks extends Extension {
             return;
 
         this._dateMenu = dateMenu;
+        // 12h ou 24h: a mesma opção das Configurações (o relógio do GNOME avisa
+        // pelo notify::clock quando ela muda)
+        this._ifaceSettings = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
         this._clockText = dateMenu._clockDisplay.clutter_text;
         this._oldEllipsize = this._clockText.ellipsize;
         this._oldAlignment = this._clockText.line_alignment;
@@ -263,9 +267,12 @@ export default class VoidBRShellTweaks extends Extension {
 
     _updateClock() {
         const now = GLib.DateTime.new_now_local();
-        const time = now.format('%H:%M');
-        // ex.: "qua 4 nov" (dia sem zero à esquerda)
-        const date = `${now.format('%a')} ${now.get_day_of_month()} ${now.format('%b')}`;
+        const time = this._ifaceSettings.get_string('clock-format') === '12h'
+            ? now.format('%-l:%M %p').trim()
+            : now.format('%H:%M');
+        // data curta no formato de cada idioma (pt_BR: "qua 4 nov"; en: "Wed Nov 4")
+        // TRANSLATORS: formato do GLib.DateTime.format(); %-d = dia sem zero à esquerda
+        const date = now.format(_('%a %-d %b'));
 
         // hora em destaque (15pt, negrito) e data em 12pt; o "pt" no size é do Pango >= 1.50
         this._clockText.set_markup(
@@ -288,6 +295,7 @@ export default class VoidBRShellTweaks extends Extension {
         this._dateMenu._clockDisplay.text = this._dateMenu._clock.clock;
 
         this._clockText = null;
+        this._ifaceSettings = null;
         this._dateMenu = null;
     }
 }

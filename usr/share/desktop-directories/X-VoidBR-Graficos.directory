@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-graficos da grade de apps do GNOME (voidbr-gnome-config)
+Name=Gráficos
+Name[en]=Graphics
+Name[es]=Gráficos
+Name[fr]=Graphisme
+Name[it]=Grafica
+Name[de]=Grafik
+Name[ru]=Графика
+Name[ja]=グラフィックス
+Name[ko]=그래픽
+Name[zh_CN]=图形
+Name[zh_TW]=圖形
+Icon=folder

@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: sáb 12 dez 2026 08:50:00 -04
+#   Altered: sáb 12 dez 2026 09:30:00 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -52,6 +52,11 @@
 #     liga o scale-monitor-framebuffer do Mutter (125%, 150%, 175%…).
 #   - v1.11 (2026-12-12): Na aba "🌐 Idioma e região" a barra de botões de baixo
 #     some (cada parte da aba tem o próprio botão; eram dois "Aplicar").
+#   - v1.12 (2026-12-12): Textos traduzidos (gettext, domínio voidbr-gnome-tweaks):
+#     o app aparece no idioma do sistema. As pastas da grade (Internet, Escritório...)
+#     passam a seguir o idioma: gravam o nome de um .directory
+#     (/usr/share/desktop-directories/X-VoidBR-*.directory) com translate=true, como
+#     as pastas do próprio GNOME. Parâmetros *_ viram *_args (o _ é o gettext).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -93,6 +98,7 @@ Fora do usuário (pede senha pelo polkit):
 """
 
 import gi
+import gettext
 import glob
 import json
 import os
@@ -108,7 +114,13 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
 from gi.repository import Gtk, GLib, Gio, Pango
 
-VERSAO = "1.11"
+# Tradução (gettext): textos em pt_BR, traduzidos por
+# /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-gnome-tweaks.mo
+gettext.bindtextdomain("voidbr-gnome-tweaks", "/usr/share/locale")
+gettext.textdomain("voidbr-gnome-tweaks")
+_ = gettext.gettext
+
+VERSAO = "1.12"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -154,35 +166,41 @@ TEMA_SHELL_SEM_ILHAS = "Tokyonight-Dark-Theme"
 
 # extensões mostradas na aba Extensões (uuid, nome, descrição)
 EXTENSOES = [
-    (UUID_DTP, "Dash to Panel", "barra única com apps, bandeja e relógio"),
-    (UUID_DTD, "Dash to Dock", "dock embaixo, com a barra do GNOME no topo (Clássico)"),
-    (UUID_THEME, "User Themes", "carrega o tema do Shell (ilhas)"),
-    (UUID_TWEAKS, "VoidBR Shell Tweaks", "relógio em 2 linhas e login sem Visão Geral"),
+    (UUID_DTP, "Dash to Panel", _("barra única com apps, bandeja e relógio")),
+    (UUID_DTD, "Dash to Dock", _("dock embaixo, com a barra do GNOME no topo (Clássico)")),
+    (UUID_THEME, "User Themes", _("carrega o tema do Shell (ilhas)")),
+    (UUID_TWEAKS, "VoidBR Shell Tweaks", _("relógio em 2 linhas e login sem Visão Geral")),
     ("status-icons@gnome-shell-extensions.gcampax.github.com", "Status Icons",
-     "ícones de bandeja dos apps"),
-    ("extension-list@tu.berry", "Extension List", "lista de extensões no painel"),
-    (UUID_GSCONNECT, "GSConnect", "integração com o celular (KDE Connect)"),
-    (UUID_FORGE, "Forge", "mosaico de janelas"),
+     _("ícones de bandeja dos apps")),
+    ("extension-list@tu.berry", "Extension List", _("lista de extensões no painel")),
+    (UUID_GSCONNECT, "GSConnect", _("integração com o celular (KDE Connect)")),
+    (UUID_FORGE, "Forge", _("mosaico de janelas")),
 ]
 
 # categorias da grade de apps, na ordem em que aparecem (id, nome, categorias do .desktop, dica).
 # A VoidBR não usa categoria: junta os apps pelo nome do arquivo (PREFIXOS_VOIDBR).
+# O nome mostrado na grade vem do .directory (DIRETORIO_PASTA), no idioma da sessão.
 CATEGORIAS = [
-    ("voidbr", "VoidBR", None, "ferramentas da distro (apps chili-*, voidbr-*)"),
-    ("internet", "Internet", ["Network"], "navegador, e-mail, mensagens"),
-    ("escritorio", "Escritório", ["Office"], "documentos, planilhas, calendário"),
-    ("graficos", "Gráficos", ["Graphics"], "imagens, desenho, digitalização"),
-    ("multimidia", "Multimídia", ["AudioVideo"], "música, vídeos, câmera"),
-    ("desenvolvimento", "Desenvolvimento", ["Development"], "editores e IDEs"),
-    ("jogos", "Jogos", ["Game"], "jogos"),
-    ("utilitarios", "Utilitários", ["Utility"], "calculadora, caracteres, relógios"),
-    ("sistema", "Sistema", ["System", "Settings"], "terminal, configurações, monitor"),
+    ("voidbr", "VoidBR", None, _("ferramentas da distro (apps chili-*, voidbr-*)")),
+    ("internet", "Internet", ["Network"], _("navegador, e-mail, mensagens")),
+    ("escritorio", _("Escritório"), ["Office"], _("documentos, planilhas, calendário")),
+    ("graficos", _("Gráficos"), ["Graphics"], _("imagens, desenho, digitalização")),
+    ("multimidia", _("Multimídia"), ["AudioVideo"], _("música, vídeos, câmera")),
+    ("desenvolvimento", _("Desenvolvimento"), ["Development"], _("editores e IDEs")),
+    ("jogos", _("Jogos"), ["Game"], "jogos"),
+    ("utilitarios", _("Utilitários"), ["Utility"], _("calculadora, caracteres, relógios")),
+    ("sistema", _("Sistema"), ["System", "Settings"], _("terminal, configurações, monitor")),
 ]
 # favoritos do VoidBR na barra: o Padrão VoidBR acrescenta no fim os que faltarem
 # (só se estiverem instalados); o resto dos favoritos é do usuário e não muda
 FAVORITOS_VOIDBR = ["org.voidbr.GnomeTweaks.desktop", "voidbr-ai.desktop"]
 
 PREFIXOS_VOIDBR = ("chili-", "voidbr-", "org.voidbr.")
+# nome traduzido de cada pasta: /usr/share/desktop-directories/<arquivo> (Name[idioma]);
+# a VoidBR fica sem tradução (o nome é o mesmo em todo idioma)
+DIRETORIO_PASTA = {c: f"X-VoidBR-{c.capitalize()}.directory" for c in
+                   ("internet", "escritorio", "graficos", "multimidia", "desenvolvimento",
+                    "jogos", "utilitarios", "sistema")}
 CAMINHO_PASTAS = "/org/gnome/desktop/app-folders/folders/"
 
 # pastas que o próprio GNOME 48 cria (js/ui/appDisplay.js e data/default-apps/*.txt)
@@ -200,16 +218,16 @@ PASTAS_GNOME = {
     "Pardus": ("X-Pardus-Apps.directory", ["X-Pardus-Apps"], None),
 }
 
-POSICOES = [("BOTTOM", "⬇️ Embaixo"), ("TOP", "⬆️ Em cima"),
-            ("LEFT", "⬅️ Esquerda"), ("RIGHT", "➡️ Direita")]
-COMPRIMENTOS = [(-1, "Dinâmico (do tamanho do conteúdo)"), (100, "Tela inteira")]
-ESTILOS = [("prefer-dark", "🌙 Escuro"), ("default", "☀️ Claro")]
-CORES = [("blue", "🔵 Azul"), ("teal", "🩵 Turquesa"), ("green", "🟢 Verde"),
-         ("yellow", "🟡 Amarelo"), ("orange", "🟠 Laranja"), ("red", "🔴 Vermelho"),
-         ("pink", "🩷 Rosa"), ("purple", "🟣 Roxo"), ("slate", "⚪ Ardósia")]
-BOTOES_JANELA = [("appmenu:minimize,maximize,close", "Direita: – □ ✕"),
-                 ("appmenu:close", "Direita: só ✕ (padrão GNOME)"),
-                 ("close,minimize,maximize:appmenu", "Esquerda: ✕ – □ (estilo Mac)")]
+POSICOES = [("BOTTOM", _("⬇️ Embaixo")), ("TOP", _("⬆️ Em cima")),
+            ("LEFT", _("⬅️ Esquerda")), ("RIGHT", _("➡️ Direita"))]
+COMPRIMENTOS = [(-1, _("Dinâmico (do tamanho do conteúdo)")), (100, _("Tela inteira"))]
+ESTILOS = [("prefer-dark", _("🌙 Escuro")), ("default", _("☀️ Claro"))]
+CORES = [("blue", _("🔵 Azul")), ("teal", _("🩵 Turquesa")), ("green", _("🟢 Verde")),
+         ("yellow", _("🟡 Amarelo")), ("orange", _("🟠 Laranja")), ("red", _("🔴 Vermelho")),
+         ("pink", _("🩷 Rosa")), ("purple", _("🟣 Roxo")), ("slate", _("⚪ Ardósia"))]
+BOTOES_JANELA = [("appmenu:minimize,maximize,close", _("Direita: – □ ✕")),
+                 ("appmenu:close", _("Direita: só ✕ (padrão GNOME)")),
+                 ("close,minimize,maximize:appmenu", _("Esquerda: ✕ – □ (estilo Mac)"))]
 
 CSS = """
 window { background-color: #1e1f29; }
@@ -529,18 +547,18 @@ def papel_texto(conf):
 def papel_gravar(conf):
     """Grava pelo save-conf via pkexec. Retorna (ok, mensagem)."""
     if not os.access(PAPEL_SALVAR, os.X_OK):
-        return False, "voidbr-change-gnome-wallpaper não está instalado."
+        return False, _("voidbr-change-gnome-wallpaper não está instalado.")
     try:
         p = subprocess.run(["pkexec", PAPEL_SALVAR], input=papel_texto(conf),
                            text=True, capture_output=True, timeout=300,
                            env=dict(os.environ, LC_ALL="C"))
     except (OSError, subprocess.TimeoutExpired) as e:
-        return False, f"falha ao chamar o pkexec: {e}"
+        return False, _("falha ao chamar o pkexec: %s") % e
     if p.returncode == 0:
-        return True, "papel de parede gravado"
+        return True, _("papel de parede gravado")
     if p.returncode in (126, 127):
-        return False, "senha cancelada: papel de parede não foi gravado"
-    return False, (p.stderr or "erro ao gravar o papel de parede").strip()
+        return False, _("senha cancelada: papel de parede não foi gravado")
+    return False, (p.stderr or _("erro ao gravar o papel de parede")).strip()
 
 
 # ---------------------------------------------------------------------------
@@ -571,7 +589,7 @@ def apps_voidbr():
 
 def categorias_ler():
     filhos = ler(S_PASTAS, "folder-children") or []
-    return {c: (pasta_id(c) in filhos) for c, *_ in CATEGORIAS}
+    return {c: (pasta_id(c) in filhos) for c, *_resto in CATEGORIAS}
 
 
 def categorias_apps_atuais():
@@ -585,18 +603,22 @@ def categorias_gravar(ligadas, apps):
     if settings(S_PASTAS) is None:
         return False
     atual = ler(S_PASTAS, "folder-children") or []
-    nossas = [pasta_id(c) for c, *_ in CATEGORIAS if ligadas.get(c)]
+    nossas = [pasta_id(c) for c, *_resto in CATEGORIAS if ligadas.get(c)]
     do_usuario = [f for f in atual if not f.startswith("voidbr-") and f not in PASTAS_GNOME]
     voidbr_ligada = bool(ligadas.get("voidbr"))
     todos_voidbr = set(apps_voidbr()) | set(apps or [])
 
     if nossas:
-        for c, nome, cats, _d in CATEGORIAS:
+        for c, nome, cats, _dica in CATEGORIAS:
             if not ligadas.get(c):
                 continue
             p = pasta_settings(pasta_id(c))
-            p.set_string("name", nome)
-            p.set_boolean("translate", False)
+            if c in DIRETORIO_PASTA:
+                p.set_string("name", DIRETORIO_PASTA[c])
+                p.set_boolean("translate", True)
+            else:
+                p.set_string("name", nome)
+                p.set_boolean("translate", False)
             if cats is None:
                 p.set_strv("apps", list(apps or []))
                 p.set_strv("categories", [])
@@ -639,7 +661,7 @@ def grade_ordenar(ligadas):
     gs = settings(S_SHELL)
     if not tem_chave(gs, "app-picker-layout"):
         return False
-    nossas = [pasta_id(c) for c, *_ in CATEGORIAS if ligadas.get(c)]
+    nossas = [pasta_id(c) for c, *_resto in CATEGORIAS if ligadas.get(c)]
     pagina = {pid: GLib.Variant("a{sv}", {"position": GLib.Variant("i", i)})
               for i, pid in enumerate(nossas)}
     gs.set_value("app-picker-layout", GLib.Variant("aa{sv}", [pagina] if pagina else []))
@@ -700,7 +722,7 @@ def escala_aplicar(escala):
     """Põe `escala` em todos os monitores e guarda (método 2 = persistente)."""
     estado = _tela()
     if not estado:
-        raise RuntimeError("o GNOME não respondeu (DisplayConfig)")
+        raise RuntimeError(_("o GNOME não respondeu (DisplayConfig)"))
     serial, monitores, logicos, props = estado
     logico_layout = props.get("layout-mode", 1) == 1
     velhas = {round(lg[2], 4) for lg in logicos}
@@ -798,7 +820,7 @@ def valores_voidbr():
         "extensoes": {u: (u in ext) for u, _n, _d in EXTENSOES},
         "gsconnect_servico": False,
         "forge_mosaico": False,
-        "categorias": {c: True for c, *_ in CATEGORIAS},
+        "categorias": {c: True for c, *_resto in CATEGORIAS},
         "cat_apps": apps_voidbr(),
         "cat_ordem": True,
         "fav_voidbr": True,
@@ -831,7 +853,7 @@ def valores_gnome():
         "gsconnect_servico": None,
         "forge_mosaico": None,
         # pastas do GNOME (Sistema e Utilitários) e grade em ordem alfabética
-        "categorias": {c: False for c, *_ in CATEGORIAS},
+        "categorias": {c: False for c, *_resto in CATEGORIAS},
         "cat_apps": None,
         "cat_ordem": True,
     }
@@ -866,7 +888,7 @@ def aplicar(v, antes):
                 atual.remove(uuid)
         gravar(S_SHELL, "disable-user-extensions", False)
         gravar(S_SHELL, "enabled-extensions", atual)
-        feito.append("extensões")
+        feito.append(_("extensões"))
 
     # --- barra ---
     if mudou("ilhas"):
@@ -878,38 +900,38 @@ def aplicar(v, antes):
         feito.append("ilhas")
     if mudou("posicao"):
         dtp_gravar_monitor("panel-positions", v["posicao"])
-        feito.append("posição da barra")
+        feito.append(_("posição da barra"))
     if mudou("tamanho"):
         dtp_gravar_monitor("panel-sizes", int(v["tamanho"]))
-        feito.append("tamanho da barra")
+        feito.append(_("tamanho da barra"))
     if mudou("comprimento"):
         dtp_gravar_monitor("panel-lengths", int(v["comprimento"]))
         dtp_gravar_monitor("panel-anchors", "MIDDLE")
-        feito.append("comprimento da barra")
+        feito.append(_("comprimento da barra"))
     if mudou("intellihide"):
         gravar(S_DTP, "intellihide", v["intellihide"])
-        feito.append("esconder a barra")
+        feito.append(_("esconder a barra"))
     if mudou("relogio2"):
         gravar(S_TWEAKS, "two-line-clock", v["relogio2"])
-        feito.append("relógio")
+        feito.append(_("relógio"))
     if mudou("pontos_areas"):
         gravar(S_TWEAKS, "workspace-dots", v["pontos_areas"])
-        feito.append("indicador de áreas de trabalho")
+        feito.append(_("indicador de áreas de trabalho"))
     if v.get("pontos_areas") and dtp_mostrar_centerbox():
-        feito.append("lugar do indicador na barra")
+        feito.append(_("lugar do indicador na barra"))
     if mudou("sem_visao"):
         gravar(S_TWEAKS, "no-overview", v["sem_visao"])
-        feito.append("Visão Geral no login")
+        feito.append(_("Visão Geral no login"))
 
     # --- aparência ---
     for k, schema, chave, nome in (("gtk_tema", S_IFACE, "gtk-theme", "tema"),
-                                   ("icones", S_IFACE, "icon-theme", "ícones"),
+                                   ("icones", S_IFACE, "icon-theme", _("ícones")),
                                    ("cursor", S_IFACE, "cursor-theme", "cursor"),
                                    ("estilo", S_IFACE, "color-scheme", "estilo"),
-                                   ("cor", S_IFACE, "accent-color", "cor de destaque"),
+                                   ("cor", S_IFACE, "accent-color", _("cor de destaque")),
                                    ("fonte", S_IFACE, "font-name", "fonte"),
-                                   ("fonte_mono", S_IFACE, "monospace-font-name", "fonte mono"),
-                                   ("botoes", S_WM, "button-layout", "botões da janela")):
+                                   ("fonte_mono", S_IFACE, "monospace-font-name", _("fonte mono")),
+                                   ("botoes", S_WM, "button-layout", _("botões da janela"))):
         if mudou(k) and v[k]:
             gravar(schema, chave, v[k])
             feito.append(nome)
@@ -917,21 +939,21 @@ def aplicar(v, antes):
     # --- escala da interface ---
     if mudou("fracionaria"):
         fracionaria_gravar(v["fracionaria"])
-        feito.append("escalas quebradas " + ("ligadas" if v["fracionaria"] else "desligadas"))
+        feito.append(_("escalas quebradas ") + ("ligadas" if v["fracionaria"] else "desligadas"))
     if mudou("escala"):
         try:
             escala_aplicar(v["escala"])
-            feito.append(f"escala da interface ({rotulo_escala(v['escala'])})")
+            feito.append(_("escala da interface (%s)") % rotulo_escala(v["escala"]))
         except RuntimeError as e:
-            feito.append(f"⚠️ escala não mudou: {e}")
+            feito.append(_("⚠️ escala não mudou: %s") % e)
 
     # --- GSConnect e Forge ---
     if mudou("gsconnect_servico"):
         gravar(S_GSCONNECT, "enabled", v["gsconnect_servico"], UUID_GSCONNECT)
-        feito.append("serviço do GSConnect")
+        feito.append(_("serviço do GSConnect"))
     if mudou("forge_mosaico"):
         gravar(S_FORGE, "tiling-mode-enabled", v["forge_mosaico"], UUID_FORGE)
-        feito.append("mosaico do Forge")
+        feito.append(_("mosaico do Forge"))
 
     # --- categorias da grade de apps ---
     if v.get("categorias") is not None:
@@ -940,11 +962,11 @@ def aplicar(v, antes):
             if categorias_gravar(v["categorias"], v.get("cat_apps")):
                 feito.append("categorias")
         if v.get("cat_ordem") and grade_ordenar(v["categorias"]):
-            feito.append("ordem da grade")
+            feito.append(_("ordem da grade"))
 
     # --- favoritos do VoidBR na barra (Padrão VoidBR e Clássico) ---
     if v.get("fav_voidbr") and favoritos_voidbr_completar():
-        feito.append("favoritos do VoidBR na barra")
+        feito.append(_("favoritos do VoidBR na barra"))
 
     Gio.Settings.sync()
     return feito
@@ -1003,9 +1025,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.set_titlebar(cab)
         fonte = Gtk.Box()
         fonte.add_css_class("linked")
-        self.b_menor = Gtk.Button(label="A−", tooltip_text="Diminuir a fonte (Ctrl -)")
-        self.b_escala = Gtk.Button(label="100%", tooltip_text="Tamanho normal (Ctrl 0)")
-        self.b_maior = Gtk.Button(label="A+", tooltip_text="Aumentar a fonte (Ctrl +)")
+        self.b_menor = Gtk.Button(label="A−", tooltip_text=_("Diminuir a fonte (Ctrl -)"))
+        self.b_escala = Gtk.Button(label="100%", tooltip_text=_("Tamanho normal (Ctrl 0)"))
+        self.b_maior = Gtk.Button(label="A+", tooltip_text=_("Aumentar a fonte (Ctrl +)"))
         for b, passo in ((self.b_menor, -1), (self.b_escala, 0), (self.b_maior, 1)):
             b.add_css_class("botao-fonte")
             b.connect("clicked", lambda _b, p=passo: self.mudar_fonte(p))
@@ -1013,14 +1035,14 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         cab.pack_start(fonte)
 
         menu = Gio.Menu()
-        menu.append("ℹ️ Sobre / Créditos", "win.sobre")
+        menu.append(_("ℹ️ Sobre / Créditos"), "win.sobre")
         bmenu = Gtk.MenuButton(icon_name="open-menu-symbolic")
         bmenu.set_menu_model(menu)
         cab.pack_end(bmenu)
         for nome, cb in (("sobre", self.ao_clicar_sobre),
-                         ("fonte_mais", lambda *_: self.mudar_fonte(1)),
-                         ("fonte_menos", lambda *_: self.mudar_fonte(-1)),
-                         ("fonte_normal", lambda *_: self.mudar_fonte(0))):
+                         ("fonte_mais", lambda *_args: self.mudar_fonte(1)),
+                         ("fonte_menos", lambda *_args: self.mudar_fonte(-1)),
+                         ("fonte_normal", lambda *_args: self.mudar_fonte(0))):
             acao = Gio.SimpleAction.new(nome, None)
             acao.connect("activate", cb)
             self.add_action(acao)
@@ -1036,11 +1058,11 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             getattr(caixa, f"set_margin_{lado}")(16)
         self.set_child(caixa)
 
-        titulo = Gtk.Label(label="🛠️ VoidBR GNOME Tweaks", xalign=0)
+        titulo = Gtk.Label(label=_("🛠️ VoidBR GNOME Tweaks"), xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label="Barra em ilhas, aparência, papel de parede, categorias, extensões "
-                              "e tempo do login",
+        sub = Gtk.Label(label=_("Barra em ilhas, aparência, papel de parede, categorias, extensões "
+                              "e tempo do login"),
                         xalign=0)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
@@ -1048,12 +1070,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.abas = Gtk.Notebook()
         self.abas.set_vexpand(True)
         self.indice_aba = {}
-        for chave, rotulo, fabrica in (("barra", "🧱 Barra", self._aba_barra),
-                                       ("aparencia", "🎨 Aparência", self._aba_aparencia),
-                                       ("papel", "🖼️ Papel de parede", self._aba_papel),
-                                       ("categorias", "📁 Categorias", self._aba_categorias),
-                                       ("extensoes", "🧩 Extensões", self._aba_extensoes),
-                                       ("diagnostico", "⏱️ Diagnóstico", self._aba_diagnostico)):
+        for chave, rotulo, fabrica in (("barra", _("🧱 Barra"), self._aba_barra),
+                                       ("aparencia", _("🎨 Aparência"), self._aba_aparencia),
+                                       ("papel", _("🖼️ Papel de parede"), self._aba_papel),
+                                       ("categorias", _("📁 Categorias"), self._aba_categorias),
+                                       ("extensoes", _("🧩 Extensões"), self._aba_extensoes),
+                                       ("diagnostico", _("⏱️ Diagnóstico"), self._aba_diagnostico)):
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(fabrica())
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
@@ -1065,12 +1087,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
             rolagem.set_child(voidbr_regiao_aba.criar_aba(self))
             self.indice_aba["regiao"] = self.abas.append_page(
-                rolagem, Gtk.Label(label="🌐 Idioma e região"))
+                rolagem, Gtk.Label(label=_("🌐 Idioma e região")))
             self.abas.set_scrollable(True)
         except ImportError:
             pass  # sem o voidbr-utils novo: o app segue sem a aba
         except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
-            print(f"aba Idioma e região desligada: {erro}", file=sys.stderr)
+            print(_("aba Idioma e região desligada: %s") % erro, file=sys.stderr)
         # aba "Tela de login": vem do voidbr-sddm-themes (só aparece se ele estiver instalado)
         self.aba_login = None
         try:
@@ -1083,13 +1105,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                 self.aba_login = voidbr_sddm_aba.criar_aba(self)
             rolagem.set_child(self.aba_login)
             self.indice_aba["login"] = self.abas.append_page(
-                rolagem, Gtk.Label(label="🔐 Tela de login"))
+                rolagem, Gtk.Label(label=_("🔐 Tela de login")))
             self.abas.set_scrollable(True)
         except ImportError:
             pass  # sem o voidbr-sddm-themes: o app segue sem a aba
         except Exception as erro:  # noqa: BLE001 - erro na aba não derruba o app
             self.aba_login = None
-            print(f"aba Tela de login desligada: {erro}", file=sys.stderr)
+            print(_("aba Tela de login desligada: %s") % erro, file=sys.stderr)
         caixa.append(self.abas)
 
         st = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -1099,16 +1121,16 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         caixa.append(st)
 
         linha = Gtk.Box(spacing=8, halign=Gtk.Align.END)
-        b_gnome = Gtk.Button(label="🔵 Padrão GNOME")
+        b_gnome = Gtk.Button(label=_("🔵 Padrão GNOME"))
         b_gnome.add_css_class("botao-azul")
         b_gnome.connect("clicked", self.ao_clicar_gnome)
-        b_classico = Gtk.Button(label="🧭 Clássico (Dash to Dock)")
+        b_classico = Gtk.Button(label=_("🧭 Clássico (Dash to Dock)"))
         b_classico.add_css_class("botao-roxo")
         b_classico.connect("clicked", self.ao_clicar_classico)
-        b_voidbr = Gtk.Button(label="↩️ Padrão VoidBR")
+        b_voidbr = Gtk.Button(label=_("↩️ Padrão VoidBR"))
         b_voidbr.add_css_class("botao-laranja")
         b_voidbr.connect("clicked", self.ao_clicar_voidbr)
-        self.b_aplicar = Gtk.Button(label="✅ Aplicar")
+        self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
         self.b_aplicar.add_css_class("botao-verde")
         self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
         for b in (b_gnome, b_classico, b_voidbr, self.b_aplicar):
@@ -1197,65 +1219,65 @@ class JanelaTweaks(Gtk.ApplicationWindow):
     # ----- abas -----
 
     def _aba_barra(self):
-        g = self._grade("Barra (Dash to Panel)")
+        g = self._grade(_("Barra (Dash to Panel)"))
         if settings(S_DTP) is None:
-            self._aviso(g, "⚠️ Dash to Panel não instalado: instale o pacote "
-                           "voidbr-gnome-shell-extension-dash-to-panel.")
-        self.w_ilhas = self._chave(g, "Barra em ilhas",
-                                   "apps, extensões, bandeja e relógio separados (tema VoidBR-Tokyonight)")
-        self.w_posicao = self._lista(g, "Posição", POSICOES)
-        self.w_tamanho = self._escala(g, "Tamanho da barra", 32, 64, " px")
-        self.w_comprimento = self._lista(g, "Comprimento", COMPRIMENTOS)
-        self.w_intellihide = self._chave(g, "Esconder a barra automaticamente",
-                                         "a barra some quando uma janela encosta nela")
+            self._aviso(g, _("⚠️ Dash to Panel não instalado: instale o pacote "
+                           "voidbr-gnome-shell-extension-dash-to-panel."))
+        self.w_ilhas = self._chave(g, _("Barra em ilhas"),
+                                   _("apps, extensões, bandeja e relógio separados (tema VoidBR-Tokyonight)"))
+        self.w_posicao = self._lista(g, _("Posição"), POSICOES)
+        self.w_tamanho = self._escala(g, _("Tamanho da barra"), 32, 64, " px")
+        self.w_comprimento = self._lista(g, _("Comprimento"), COMPRIMENTOS)
+        self.w_intellihide = self._chave(g, _("Esconder a barra automaticamente"),
+                                         _("a barra some quando uma janela encosta nela"))
         self._secao(g, "Shell")
         if settings(S_TWEAKS) is None:
-            self._aviso(g, "⚠️ Schema do VoidBR Shell Tweaks não encontrado (voidbr-gnome-config).")
-        self.w_relogio2 = self._chave(g, "Relógio em duas linhas", "hora em cima, data embaixo")
-        self.w_pontos = self._chave(g, "Indicador de áreas de trabalho",
-                                    "pontos numa ilha da barra; some com uma área só")
-        self.w_sem_visao = self._chave(g, "Abrir na área de trabalho",
-                                       "não mostra a Visão Geral depois do login (vale no próximo login)")
+            self._aviso(g, _("⚠️ Schema do VoidBR Shell Tweaks não encontrado (voidbr-gnome-config)."))
+        self.w_relogio2 = self._chave(g, _("Relógio em duas linhas"), _("hora em cima, data embaixo"))
+        self.w_pontos = self._chave(g, _("Indicador de áreas de trabalho"),
+                                    _("pontos numa ilha da barra; some com uma área só"))
+        self.w_sem_visao = self._chave(g, _("Abrir na área de trabalho"),
+                                       _("não mostra a Visão Geral depois do login (vale no próximo login)"))
         return g
 
     def _aba_aparencia(self):
-        g = self._grade("Tema")
+        g = self._grade(_("Tema"))
         self.op_gtk = [(n, n) for n in temas_gtk()]
         self.op_icones = [(n, n) for n in temas_icones()]
         self.op_cursor = [(n, n) for n in temas_cursor()]
-        self.w_gtk = self._lista(g, "Tema dos apps (GTK3)", self.op_gtk,
-                                 "os apps GTK4/libadwaita seguem só o estilo e a cor de destaque")
-        self.w_icones = self._lista(g, "Ícones", self.op_icones)
-        self.w_cursor = self._lista(g, "Cursor", self.op_cursor)
-        self._secao(g, "Cores")
-        self.w_estilo = self._lista(g, "Estilo", ESTILOS)
-        self.w_cor = self._lista(g, "Cor de destaque", CORES,
-                                 "a mesma de Configurações › Aparência")
-        self._secao(g, "Fontes e janelas")
-        self.w_fonte = self._botao_fonte(g, "Fonte da interface")
-        self.w_fonte_mono = self._botao_fonte(g, "Fonte monoespaçada")
-        self.w_botoes = self._lista(g, "Botões da janela", BOTOES_JANELA)
-        self._secao(g, "Tamanho")
-        self.w_escala = self._lista(g, "Escala da interface", [],
-                                    "Aumenta tudo na tela (útil em telas de alta resolução). Só "
+        self.w_gtk = self._lista(g, _("Tema dos apps (GTK3)"), self.op_gtk,
+                                 _("os apps GTK4/libadwaita seguem só o estilo e a cor de destaque"))
+        self.w_icones = self._lista(g, _("Ícones"), self.op_icones)
+        self.w_cursor = self._lista(g, _("Cursor"), self.op_cursor)
+        self._secao(g, _("Cores"))
+        self.w_estilo = self._lista(g, _("Estilo"), ESTILOS)
+        self.w_cor = self._lista(g, _("Cor de destaque"), CORES,
+                                 _("a mesma de Configurações › Aparência"))
+        self._secao(g, _("Fontes e janelas"))
+        self.w_fonte = self._botao_fonte(g, _("Fonte da interface"))
+        self.w_fonte_mono = self._botao_fonte(g, _("Fonte monoespaçada"))
+        self.w_botoes = self._lista(g, _("Botões da janela"), BOTOES_JANELA)
+        self._secao(g, _("Tamanho"))
+        self.w_escala = self._lista(g, _("Escala da interface"), [],
+                                    _("Aumenta tudo na tela (útil em telas de alta resolução). Só "
                                     "aparecem as escalas que todos os seus monitores aceitam; vale "
-                                    "para todos.")
-        self.w_fracionaria = self._chave(g, "Permitir escalas quebradas (125%, 150%…)",
-                                         "Recurso do GNOME ainda experimental. Depois de ligar e "
+                                    "para todos."))
+        self.w_fracionaria = self._chave(g, _("Permitir escalas quebradas (125%, 150%…)"),
+                                         _("Recurso do GNOME ainda experimental. Depois de ligar e "
                                          "Aplicar, as escalas novas entram na lista (se não "
                                          "entrarem, saia e entre de novo). Apps antigos (X11) "
-                                         "podem ficar um pouco borrados.")
+                                         "podem ficar um pouco borrados."))
         return g
 
     def _preencher_escalas(self, atual):
         """A lista muda com o monitor e com as escalas quebradas: refeita a cada carga."""
         ops = [(e, rotulo_escala(e)) for e in escalas_aceitas()]
         if not ops:
-            ops = [(None, "— o GNOME não informou (rodando fora do GNOME?) —")]
+            ops = [(None, _("— o GNOME não informou (rodando fora do GNOME?) —"))]
         self.w_escala._opcoes = ops
         self.w_escala.set_model(Gtk.StringList.new([r for _v, r in ops]))
         if atual and ops[0][0] is not None and atual not in [e for e, _r in ops]:
-            ops.append((atual, rotulo_escala(atual) + " (atual)"))
+            ops.append((atual, rotulo_escala(atual) + _(" (atual)")))
         self.w_escala._opcoes = ops
         self.w_escala.set_model(Gtk.StringList.new([r for _v, r in ops]))
         self.w_escala.set_sensitive(ops[0][0] is not None)
@@ -1270,43 +1292,43 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         return b
 
     def _aba_papel(self):
-        g = self._grade("Slideshow (voidbr-change-gnome-wallpaper)")
+        g = self._grade(_("Slideshow (voidbr-change-gnome-wallpaper)"))
         if not os.access(PAPEL_SALVAR, os.X_OK):
-            self._aviso(g, "⚠️ voidbr-change-gnome-wallpaper não instalado.")
-        self.w_slideshow = self._chave(g, "Trocar o papel de parede sozinho")
-        self._rotulo(g, "Pasta das imagens")
+            self._aviso(g, _("⚠️ voidbr-change-gnome-wallpaper não instalado."))
+        self.w_slideshow = self._chave(g, _("Trocar o papel de parede sozinho"))
+        self._rotulo(g, _("Pasta das imagens"))
         caixa = Gtk.Box(spacing=6)
         self.l_pasta = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE, max_width_chars=30)
-        b = Gtk.Button(label="📂 Escolher…")
+        b = Gtk.Button(label=_("📂 Escolher…"))
         b.connect("clicked", self.ao_escolher_pasta)
         caixa.append(self.l_pasta)
         caixa.append(b)
         g.attach(caixa, 1, g._linha, 2, 1)
         g._linha += 1
-        self.w_intervalo = self._escala(g, "Intervalo", 10, 600, " s")
-        self._secao(g, "Papel fixo")
-        self._rotulo(g, "Imagem", "com uma imagem escolhida, o slideshow fica parado nela")
+        self.w_intervalo = self._escala(g, _("Intervalo"), 10, 600, " s")
+        self._secao(g, _("Papel fixo"))
+        self._rotulo(g, _("Imagem"), _("com uma imagem escolhida, o slideshow fica parado nela"))
         caixa2 = Gtk.Box(spacing=6)
         self.l_fixo = Gtk.Label(xalign=0, ellipsize=Pango.EllipsizeMode.MIDDLE, max_width_chars=30)
-        b2 = Gtk.Button(label="🖼️ Escolher…")
+        b2 = Gtk.Button(label=_("🖼️ Escolher…"))
         b2.connect("clicked", self.ao_escolher_fixo)
-        b3 = Gtk.Button(label="✖", tooltip_text="Sem papel fixo")
-        b3.connect("clicked", lambda *_: self._set_fixo(""))
+        b3 = Gtk.Button(label="✖", tooltip_text=_("Sem papel fixo"))
+        b3.connect("clicked", lambda *_args: self._set_fixo(""))
         for w in (self.l_fixo, b2, b3):
             caixa2.append(w)
         g.attach(caixa2, 1, g._linha, 2, 1)
         g._linha += 2
-        self._aviso(g, "🔒 Esta aba grava em /etc: ao aplicar, o sistema pede a sua senha.")
+        self._aviso(g, _("🔒 Esta aba grava em /etc: ao aplicar, o sistema pede a sua senha."))
         return g
 
     def _aba_categorias(self):
-        g = self._grade("Grade de apps")
+        g = self._grade(_("Grade de apps"))
         if settings(S_PASTAS) is None:
-            self._aviso(g, "⚠️ Schema org.gnome.desktop.app-folders não encontrado "
-                           "(gsettings-desktop-schemas).")
-        self.w_cat_on = self._chave(g, "Organizar apps por categoria",
-                                    "desligado: volta às pastas do GNOME (Sistema e Utilitários)")
-        self._secao(g, "Categorias")
+            self._aviso(g, _("⚠️ Schema org.gnome.desktop.app-folders não encontrado "
+                           "(gsettings-desktop-schemas)."))
+        self.w_cat_on = self._chave(g, _("Organizar apps por categoria"),
+                                    _("desligado: volta às pastas do GNOME (Sistema e Utilitários)"))
+        self._secao(g, _("Categorias"))
         caixa = Gtk.Grid(column_spacing=24, row_spacing=6)
         self.w_cat = {}
         for i, (c, nome, _cats, dica) in enumerate(CATEGORIAS):
@@ -1315,12 +1337,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             self.w_cat[c] = cb
         g.attach(caixa, 0, g._linha, 3, 1)
         g._linha += 1
-        self._secao(g, "Ordem")
-        self.w_cat_ordem = self._chave(g, "Colocar as categorias no início da grade",
-                                       "reorganiza a grade: categorias primeiro, na ordem acima, "
-                                       "e os outros apps em ordem alfabética")
-        d = Gtk.Label(label="Pasta vazia não aparece. Para renomear uma pasta ou mover um app "
-                            "para dentro/fora dela, use a própria grade do GNOME.",
+        self._secao(g, _("Ordem"))
+        self.w_cat_ordem = self._chave(g, _("Colocar as categorias no início da grade"),
+                                       _("reorganiza a grade: categorias primeiro, na ordem acima, "
+                                       "e os outros apps em ordem alfabética"))
+        d = Gtk.Label(label=_("Pasta vazia não aparece. Para renomear uma pasta ou mover um app "
+                            "para dentro/fora dela, use a própria grade do GNOME."),
                       xalign=0, wrap=True)
         d.add_css_class("dica")
         g.attach(d, 0, g._linha, 3, 1)
@@ -1337,43 +1359,43 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             cb.set_sensitive(ligado)
 
     def _aba_extensoes(self):
-        g = self._grade("Extensões ligadas")
+        g = self._grade(_("Extensões ligadas"))
         self.w_ext = {}
         for uuid, nome, desc in EXTENSOES:
             instalada = extensao_instalada(uuid)
-            sw = self._chave(g, nome, desc if instalada else f"{desc} — não instalada")
+            sw = self._chave(g, nome, desc if instalada else _("%s — não instalada") % desc)
             sw.set_sensitive(instalada)
             self.w_ext[uuid] = sw
-        self._secao(g, "Dentro das extensões")
-        self.w_gsconnect = self._chave(g, "GSConnect: serviço ligado",
-                                       "desligado: o botão aparece nas configurações rápidas, mas não procura celulares")
-        self.w_forge = self._chave(g, "Forge: mosaico ligado",
-                                   "desligado: as janelas ficam soltas, como no GNOME normal")
-        b = Gtk.Button(label="🧩 Gerenciar extensões…", halign=Gtk.Align.START)
+        self._secao(g, _("Dentro das extensões"))
+        self.w_gsconnect = self._chave(g, _("GSConnect: serviço ligado"),
+                                       _("desligado: o botão aparece nas configurações rápidas, mas não procura celulares"))
+        self.w_forge = self._chave(g, _("Forge: mosaico ligado"),
+                                   _("desligado: as janelas ficam soltas, como no GNOME normal"))
+        b = Gtk.Button(label=_("🧩 Gerenciar extensões…"), halign=Gtk.Align.START)
         b.connect("clicked", self.ao_gerenciar_extensoes)
         g.attach(b, 0, g._linha, 3, 1)
         g._linha += 1
         return g
 
     def _aba_diagnostico(self):
-        g = self._grade("Tempo do login")
+        g = self._grade(_("Tempo do login"))
         self.saida = Gtk.TextView(editable=False, monospace=True, wrap_mode=Gtk.WrapMode.WORD_CHAR)
         self.saida.add_css_class("saida")
         self.saida.set_size_request(-1, 220)
         g.attach(self.saida, 0, g._linha, 3, 1)
         g._linha += 1
         botoes = Gtk.Box(spacing=8)
-        for rotulo, cb in (("🔄 Atualizar", lambda *_: self.atualizar_diagnostico()),
-                           ("🧪 Medir extensões uma a uma", self.ao_teste_extensoes),
-                           ("📄 Abrir log da sessão", self.ao_abrir_log)):
+        for rotulo, cb in ((_("🔄 Atualizar"), lambda *_args: self.atualizar_diagnostico()),
+                           (_("🧪 Medir extensões uma a uma"), self.ao_teste_extensoes),
+                           (_("📄 Abrir log da sessão"), self.ao_abrir_log)):
             b = Gtk.Button(label=rotulo)
             b.connect("clicked", cb)
             botoes.append(b)
         g.attach(botoes, 0, g._linha, 3, 1)
         g._linha += 1
-        d = Gtk.Label(label="“Medir extensões uma a uma”: a cada login uma extensão fica ligada "
+        d = Gtk.Label(label=_("“Medir extensões uma a uma”: a cada login uma extensão fica ligada "
                             "sozinha. Saia e entre na sessão e clique de novo até aparecer a tabela; "
-                            "no fim as suas extensões voltam sozinhas.", xalign=0, wrap=True)
+                            "no fim as suas extensões voltam sozinhas."), xalign=0, wrap=True)
         d.add_css_class("dica")
         g.attach(d, 0, g._linha, 3, 1)
         g._linha += 1
@@ -1477,20 +1499,20 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     def _set_fixo(self, caminho):
         self.papel["FIXED_WALLPAPER"] = caminho
-        self.l_fixo.set_text(os.path.basename(caminho) if caminho else "— nenhum (slideshow) —")
+        self.l_fixo.set_text(os.path.basename(caminho) if caminho else _("— nenhum (slideshow) —"))
 
     def recarregar(self):
         self.antes = valores_atuais()
         self.mostrar(self.antes)
         self.mostrar_papel(papel_ler())
-        self.status("✔ Configurações atuais carregadas.")
+        self.status(_("✔ Configurações atuais carregadas."))
 
     def status(self, texto):
         self.label_status.set_text(texto)
 
     # ----- botões -----
 
-    def ao_clicar_voidbr(self, *_):
+    def ao_clicar_voidbr(self, *_args):
         self.mostrar(valores_voidbr())
         self.fav_voidbr = True
         p = dict(self.papel)
@@ -1498,34 +1520,34 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                   "START_WALLPAPER": PAPEL_INICIO_VOIDBR})
         self.mostrar_papel_mantendo_antes(p)
         self._set_fixo("")
-        self.status("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar.")
+        self.status(_("↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."))
 
     def mostrar_papel_mantendo_antes(self, c):
         antes = self.papel_antes
         self.mostrar_papel(c)
         self.papel_antes = antes
 
-    def ao_clicar_classico(self, *_):
+    def ao_clicar_classico(self, *_args):
         if not extensao_instalada(UUID_DTD):
-            dlg = Gtk.AlertDialog(message="Dash to Dock não está instalado",
-                                  detail="Instale o Dash to Dock pelo Extension Manager "
+            dlg = Gtk.AlertDialog(message=_("Dash to Dock não está instalado"),
+                                  detail=_("Instale o Dash to Dock pelo Extension Manager "
                                          "(botão 🧩 Gerenciar extensões…, na aba Extensões) "
-                                         "e clique de novo em 🧭 Clássico.")
+                                         "e clique de novo em 🧭 Clássico."))
             dlg.set_buttons(["OK"])
             dlg.choose(self, None, None)
             return
         self.mostrar(valores_classico())
         self.fav_voidbr = True
-        self.status("🧭 Visual Clássico carregado (barra do GNOME no topo + Dash to Dock). "
-                    "Clique em ✅ Aplicar.")
+        self.status(_("🧭 Visual Clássico carregado (barra do GNOME no topo + Dash to Dock). "
+                    "Clique em ✅ Aplicar."))
 
-    def ao_clicar_gnome(self, *_):
-        dlg = Gtk.AlertDialog(message="Carregar o padrão do GNOME?",
-                              detail="Barra no topo (Dash to Panel desligado), tema Adwaita, "
+    def ao_clicar_gnome(self, *_args):
+        dlg = Gtk.AlertDialog(message=_("Carregar o padrão do GNOME?"),
+                              detail=_("Barra no topo (Dash to Panel desligado), tema Adwaita, "
                                      "destaque azul, relógio de uma linha, Visão Geral no login, "
                                      "pastas do GNOME na grade de apps e nenhuma extensão ligada.\n\nNada é gravado até você "
-                                     "clicar em ✅ Aplicar. O papel de parede não muda.")
-        dlg.set_buttons(["Cancelar", "Carregar"])
+                                     "clicar em ✅ Aplicar. O papel de parede não muda."))
+        dlg.set_buttons([_("Cancelar"), _("Carregar")])
         dlg.set_cancel_button(0)
         dlg.set_default_button(1)
 
@@ -1534,12 +1556,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                 if d.choose_finish(res) == 1:
                     self.mostrar(valores_gnome())
                     self.fav_voidbr = False
-                    self.status("🔵 Valores padrão do GNOME carregados. Clique em ✅ Aplicar.")
+                    self.status(_("🔵 Valores padrão do GNOME carregados. Clique em ✅ Aplicar."))
             except GLib.Error:
                 pass
         dlg.choose(self, None, resposta)
 
-    def ao_clicar_aplicar(self, *_):
+    def ao_clicar_aplicar(self, *_args):
         # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
         pendente = getattr(self.aba_login, "pendente", None)  # aba antiga não tem
         if pendente is not None and pendente():
@@ -1552,7 +1574,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.fav_voidbr = False
         if papel != self.papel_antes:
             self.b_aplicar.set_sensitive(False)
-            self.status("🔒 Gravando o papel de parede (pode pedir senha)…")
+            self.status(_("🔒 Gravando o papel de parede (pode pedir senha)…"))
 
             def tarefa():
                 ok, msg = papel_gravar(papel)
@@ -1565,26 +1587,26 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.b_aplicar.set_sensitive(True)
         if ok:
             self.papel_antes = dict(papel)
-            feito = feito + ["papel de parede"]
+            feito = feito + [_("papel de parede")]
             self._mensagem_final(feito)
         else:
-            self.status(f"⚠️ {msg}" + (f" — o resto foi aplicado: {', '.join(feito)}." if feito else ""))
+            self.status(f"⚠️ {msg}" + ((_(" — o resto foi aplicado: %s.") % ", ".join(feito)) if feito else ""))
         return False
 
     def _mensagem_final(self, feito):
         if not feito:
             if not getattr(self.aba_login, "ocupado", False):
-                self.status("ℹ️ Nada mudou.")
+                self.status(_("ℹ️ Nada mudou."))
             return  # só a tela de login: ela mesma avisa quando terminar
         extra = ""
-        if any(f in feito for f in ("extensões", "Visão Geral no login")):
-            extra = " Algumas mudanças valem no próximo login."
-        self.status("✅ Aplicado: " + ", ".join(feito) + "." + extra)
+        if any(f in feito for f in (_("extensões"), _("Visão Geral no login"))):
+            extra = _(" Algumas mudanças valem no próximo login.")
+        self.status(_("✅ Aplicado: %s.") % ", ".join(feito) + extra)
 
     # ----- papel de parede -----
 
-    def ao_escolher_pasta(self, *_):
-        dlg = Gtk.FileDialog(title="Pasta das imagens", modal=True)
+    def ao_escolher_pasta(self, *_args):
+        dlg = Gtk.FileDialog(title=_("Pasta das imagens"), modal=True)
         pasta = self.papel.get("WALLPAPER_DIR") or PAPEL_PASTA_VOIDBR
         if os.path.isdir(pasta):
             dlg.set_initial_folder(Gio.File.new_for_path(pasta))
@@ -1599,9 +1621,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                 self.l_pasta.set_text(f.get_path())
         dlg.select_folder(self, None, fim)
 
-    def ao_escolher_fixo(self, *_):
-        dlg = Gtk.FileDialog(title="Papel de parede fixo", modal=True)
-        filtro = Gtk.FileFilter(name="Imagens")
+    def ao_escolher_fixo(self, *_args):
+        dlg = Gtk.FileDialog(title=_("Papel de parede fixo"), modal=True)
+        filtro = Gtk.FileFilter(name=_("Imagens"))
         filtro.add_mime_type("image/*")
         lista = Gio.ListStore.new(Gtk.FileFilter)
         lista.append(filtro)
@@ -1621,35 +1643,35 @@ class JanelaTweaks(Gtk.ApplicationWindow):
 
     # ----- extensões e diagnóstico -----
 
-    def ao_gerenciar_extensoes(self, *_):
+    def ao_gerenciar_extensoes(self, *_args):
         for cmd in (["extension-manager"], ["gnome-extensions-app"]):
             if shutil.which(cmd[0]):
                 subprocess.Popen(cmd, start_new_session=True)
                 return
-        self.status("⚠️ Extension Manager não está instalado.")
+        self.status(_("⚠️ Extension Manager não está instalado."))
 
     def _rodar_diag(self, args):
         if not shutil.which("voidbr-gnome-diag"):
-            return "voidbr-gnome-diag não encontrado (voidbr-gnome-config)."
+            return _("voidbr-gnome-diag não encontrado (voidbr-gnome-config).")
         try:
             p = subprocess.run(["voidbr-gnome-diag", *args], capture_output=True, text=True,
                                timeout=30)
             return (p.stdout + p.stderr).strip()
         except (OSError, subprocess.TimeoutExpired) as e:
-            return f"erro ao rodar voidbr-gnome-diag: {e}"
+            return _("erro ao rodar voidbr-gnome-diag: %s") % e
 
     def atualizar_diagnostico(self):
         self.saida.get_buffer().set_text(self._rodar_diag([]))
 
-    def ao_teste_extensoes(self, *_):
+    def ao_teste_extensoes(self, *_args):
         self.saida.get_buffer().set_text(self._rodar_diag(["teste"]))
         self.antes = valores_atuais()
 
-    def ao_abrir_log(self, *_):
+    def ao_abrir_log(self, *_args):
         if os.path.exists(LOG_SESSAO):
             Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(LOG_SESSAO).get_uri(), None)
         else:
-            self.status(f"⚠️ Log não encontrado: {LOG_SESSAO}")
+            self.status(_("⚠️ Log não encontrado: %s") % LOG_SESSAO)
 
     # ----- fonte do app -----
 
@@ -1681,12 +1703,12 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         except OSError:
             pass
 
-    def ao_clicar_sobre(self, *_):
+    def ao_clicar_sobre(self, *_args):
         sobre = Gtk.AboutDialog(transient_for=self, modal=True)
         sobre.set_program_name("VoidBR GNOME Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments("Ajustes do GNOME do VoidBR:\nbarra em ilhas, aparência, papel de "
-                           "parede,\ncategorias, extensões e tempo do login.")
+        sobre.set_comments(_("Ajustes do GNOME do VoidBR:\nbarra em ilhas, aparência, papel de "
+                           "parede,\ncategorias, extensões e tempo do login."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -1714,17 +1736,17 @@ def main():
         print(f"voidbr-gnome-tweaks {VERSAO}")
         return 0
     if "--help" in args or "-h" in args:
-        print("Uso: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
-              "                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]")
+        print(_("Uso: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+              "                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"))
         return 0
     if "--padrao-voidbr" in args or "--padrao-gnome" in args or "--padrao-classico" in args:
         if "--padrao-classico" in args and not extensao_instalada(UUID_DTD):
-            print("Dash to Dock não está instalado: instale pelo Extension Manager.")
+            print(_("Dash to Dock não está instalado: instale pelo Extension Manager."))
             return 1
         novo = (valores_voidbr() if "--padrao-voidbr" in args else
                 valores_classico() if "--padrao-classico" in args else valores_gnome())
         feito = aplicar(novo, valores_atuais())
-        print("Aplicado: " + (", ".join(feito) if feito else "nada mudou"))
+        print(_("Aplicado: ") + (", ".join(feito) if feito else _("nada mudou")))
         return 0
     aba = None
     if "--aba" in args:

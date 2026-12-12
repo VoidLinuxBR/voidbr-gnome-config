@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-jogos da grade de apps do GNOME (voidbr-gnome-config)
+Name=Jogos
+Name[en]=Games
+Name[es]=Juegos
+Name[fr]=Jeux
+Name[it]=Giochi
+Name[de]=Spiele
+Name[ru]=Игры
+Name[ja]=ゲーム
+Name[ko]=게임
+Name[zh_CN]=游戏
+Name[zh_TW]=遊戲
+Icon=folder

@@ -1,0 +1,789 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-gnome-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-gnome-tweaks\n"
+"POT-Creation-Date: 2026-12-12 09:08-0400\n"
+"PO-Revision-Date: 2026-12-12 09:08-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: en <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/bin/voidbr-gnome-tweaks:169
+msgid "barra única com apps, bandeja e relógio"
+msgstr "single bar with apps, tray and clock"
+
+#: usr/bin/voidbr-gnome-tweaks:170
+msgid "dock embaixo, com a barra do GNOME no topo (Clássico)"
+msgstr "dock at the bottom, with the GNOME bar at the top (Classic)"
+
+#: usr/bin/voidbr-gnome-tweaks:171
+msgid "carrega o tema do Shell (ilhas)"
+msgstr "loads the Shell theme (islands)"
+
+#: usr/bin/voidbr-gnome-tweaks:172
+msgid "relógio em 2 linhas e login sem Visão Geral"
+msgstr "2-line clock and login without the Overview"
+
+#: usr/bin/voidbr-gnome-tweaks:174
+msgid "ícones de bandeja dos apps"
+msgstr "app tray icons"
+
+#: usr/bin/voidbr-gnome-tweaks:175
+msgid "lista de extensões no painel"
+msgstr "list of extensions on the panel"
+
+#: usr/bin/voidbr-gnome-tweaks:176
+msgid "integração com o celular (KDE Connect)"
+msgstr "phone integration (KDE Connect)"
+
+#: usr/bin/voidbr-gnome-tweaks:177
+msgid "mosaico de janelas"
+msgstr "window tiling"
+
+#: usr/bin/voidbr-gnome-tweaks:184
+msgid "ferramentas da distro (apps chili-*, voidbr-*)"
+msgstr "distro tools (chili-*, voidbr-* apps)"
+
+#: usr/bin/voidbr-gnome-tweaks:185
+msgid "navegador, e-mail, mensagens"
+msgstr "browser, e-mail, messaging"
+
+#: usr/bin/voidbr-gnome-tweaks:186
+msgid "Escritório"
+msgstr "Office"
+
+#: usr/bin/voidbr-gnome-tweaks:186
+msgid "documentos, planilhas, calendário"
+msgstr "documents, spreadsheets, calendar"
+
+#: usr/bin/voidbr-gnome-tweaks:187
+msgid "Gráficos"
+msgstr "Graphics"
+
+#: usr/bin/voidbr-gnome-tweaks:187
+msgid "imagens, desenho, digitalização"
+msgstr "images, drawing, scanning"
+
+#: usr/bin/voidbr-gnome-tweaks:188
+msgid "Multimídia"
+msgstr "Multimedia"
+
+#: usr/bin/voidbr-gnome-tweaks:188
+msgid "música, vídeos, câmera"
+msgstr "music, videos, camera"
+
+#: usr/bin/voidbr-gnome-tweaks:189
+msgid "Desenvolvimento"
+msgstr "Development"
+
+#: usr/bin/voidbr-gnome-tweaks:189
+msgid "editores e IDEs"
+msgstr "editors and IDEs"
+
+#: usr/bin/voidbr-gnome-tweaks:190
+msgid "Jogos"
+msgstr "Games"
+
+#: usr/bin/voidbr-gnome-tweaks:191
+msgid "Utilitários"
+msgstr "Utilities"
+
+#: usr/bin/voidbr-gnome-tweaks:191
+msgid "calculadora, caracteres, relógios"
+msgstr "calculator, characters, clocks"
+
+#: usr/bin/voidbr-gnome-tweaks:192
+msgid "Sistema"
+msgstr "System"
+
+#: usr/bin/voidbr-gnome-tweaks:192
+msgid "terminal, configurações, monitor"
+msgstr "terminal, settings, monitor"
+
+#: usr/bin/voidbr-gnome-tweaks:221
+msgid "⬇️ Embaixo"
+msgstr "⬇️ Bottom"
+
+#: usr/bin/voidbr-gnome-tweaks:221
+msgid "⬆️ Em cima"
+msgstr "⬆️ Top"
+
+#: usr/bin/voidbr-gnome-tweaks:222
+msgid "⬅️ Esquerda"
+msgstr "⬅️ Left"
+
+#: usr/bin/voidbr-gnome-tweaks:222
+msgid "➡️ Direita"
+msgstr "➡️ Right"
+
+#: usr/bin/voidbr-gnome-tweaks:223
+msgid "Dinâmico (do tamanho do conteúdo)"
+msgstr "Dynamic (fits the content)"
+
+#: usr/bin/voidbr-gnome-tweaks:223
+msgid "Tela inteira"
+msgstr "Full screen"
+
+#: usr/bin/voidbr-gnome-tweaks:224
+msgid "🌙 Escuro"
+msgstr "🌙 Dark"
+
+#: usr/bin/voidbr-gnome-tweaks:224
+msgid "☀️ Claro"
+msgstr "☀️ Light"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🔵 Azul"
+msgstr "🔵 Blue"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🩵 Turquesa"
+msgstr "🩵 Teal"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🟢 Verde"
+msgstr "🟢 Green"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🟡 Amarelo"
+msgstr "🟡 Yellow"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🟠 Laranja"
+msgstr "🟠 Orange"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🔴 Vermelho"
+msgstr "🔴 Red"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "🩷 Rosa"
+msgstr "🩷 Pink"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "🟣 Roxo"
+msgstr "🟣 Purple"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "⚪ Ardósia"
+msgstr "⚪ Slate"
+
+#: usr/bin/voidbr-gnome-tweaks:228
+msgid "Direita: – □ ✕"
+msgstr "Right: – □ ✕"
+
+#: usr/bin/voidbr-gnome-tweaks:229
+msgid "Direita: só ✕ (padrão GNOME)"
+msgstr "Right: ✕ only (GNOME default)"
+
+#: usr/bin/voidbr-gnome-tweaks:230
+msgid "Esquerda: ✕ – □ (estilo Mac)"
+msgstr "Left: ✕ – □ (Mac style)"
+
+#: usr/bin/voidbr-gnome-tweaks:550
+msgid "voidbr-change-gnome-wallpaper não está instalado."
+msgstr "voidbr-change-gnome-wallpaper is not installed."
+
+#: usr/bin/voidbr-gnome-tweaks:556
+#, python-format
+msgid "falha ao chamar o pkexec: %s"
+msgstr "failed to run pkexec: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:558
+msgid "papel de parede gravado"
+msgstr "wallpaper saved"
+
+#: usr/bin/voidbr-gnome-tweaks:560
+msgid "senha cancelada: papel de parede não foi gravado"
+msgstr "password cancelled: wallpaper was not saved"
+
+#: usr/bin/voidbr-gnome-tweaks:561
+msgid "erro ao gravar o papel de parede"
+msgstr "error saving the wallpaper"
+
+#: usr/bin/voidbr-gnome-tweaks:725
+msgid "o GNOME não respondeu (DisplayConfig)"
+msgstr "GNOME did not respond (DisplayConfig)"
+
+#: usr/bin/voidbr-gnome-tweaks:891 usr/bin/voidbr-gnome-tweaks:1602
+msgid "extensões"
+msgstr "extensions"
+
+#: usr/bin/voidbr-gnome-tweaks:903
+msgid "posição da barra"
+msgstr "bar position"
+
+#: usr/bin/voidbr-gnome-tweaks:906
+msgid "tamanho da barra"
+msgstr "bar size"
+
+#: usr/bin/voidbr-gnome-tweaks:910
+msgid "comprimento da barra"
+msgstr "bar length"
+
+#: usr/bin/voidbr-gnome-tweaks:913
+msgid "esconder a barra"
+msgstr "hide the bar"
+
+#: usr/bin/voidbr-gnome-tweaks:916
+msgid "relógio"
+msgstr "clock"
+
+#: usr/bin/voidbr-gnome-tweaks:919
+msgid "indicador de áreas de trabalho"
+msgstr "workspace indicator"
+
+#: usr/bin/voidbr-gnome-tweaks:921
+msgid "lugar do indicador na barra"
+msgstr "indicator position on the bar"
+
+#: usr/bin/voidbr-gnome-tweaks:924 usr/bin/voidbr-gnome-tweaks:1602
+msgid "Visão Geral no login"
+msgstr "Overview at login"
+
+#: usr/bin/voidbr-gnome-tweaks:928
+msgid "ícones"
+msgstr "icons"
+
+#: usr/bin/voidbr-gnome-tweaks:931
+msgid "cor de destaque"
+msgstr "accent color"
+
+#: usr/bin/voidbr-gnome-tweaks:933
+msgid "fonte mono"
+msgstr "monospace font"
+
+#: usr/bin/voidbr-gnome-tweaks:934
+msgid "botões da janela"
+msgstr "window buttons"
+
+#: usr/bin/voidbr-gnome-tweaks:942
+msgid "escalas quebradas "
+msgstr "fractional scaling "
+
+#: usr/bin/voidbr-gnome-tweaks:946
+#, python-format
+msgid "escala da interface (%s)"
+msgstr "interface scale (%s)"
+
+#: usr/bin/voidbr-gnome-tweaks:948
+#, python-format
+msgid "⚠️ escala não mudou: %s"
+msgstr "⚠️ scale did not change: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:953
+msgid "serviço do GSConnect"
+msgstr "GSConnect service"
+
+#: usr/bin/voidbr-gnome-tweaks:956
+msgid "mosaico do Forge"
+msgstr "Forge tiling"
+
+#: usr/bin/voidbr-gnome-tweaks:965
+msgid "ordem da grade"
+msgstr "grid order"
+
+#: usr/bin/voidbr-gnome-tweaks:969
+msgid "favoritos do VoidBR na barra"
+msgstr "VoidBR favorites on the bar"
+
+#: usr/bin/voidbr-gnome-tweaks:1028
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "Smaller font (Ctrl -)"
+
+#: usr/bin/voidbr-gnome-tweaks:1029
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "Normal size (Ctrl 0)"
+
+#: usr/bin/voidbr-gnome-tweaks:1030
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "Larger font (Ctrl +)"
+
+#: usr/bin/voidbr-gnome-tweaks:1038
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ About / Credits"
+
+#: usr/bin/voidbr-gnome-tweaks:1061
+msgid "🛠️ VoidBR GNOME Tweaks"
+msgstr "🛠️ VoidBR GNOME Tweaks"
+
+#: usr/bin/voidbr-gnome-tweaks:1064
+msgid "Barra em ilhas, aparência, papel de parede, categorias, extensões e tempo do login"
+msgstr "Island bar, appearance, wallpaper, categories, extensions and login time"
+
+#: usr/bin/voidbr-gnome-tweaks:1073
+msgid "🧱 Barra"
+msgstr "🧱 Bar"
+
+#: usr/bin/voidbr-gnome-tweaks:1074
+msgid "🎨 Aparência"
+msgstr "🎨 Appearance"
+
+#: usr/bin/voidbr-gnome-tweaks:1075
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ Wallpaper"
+
+#: usr/bin/voidbr-gnome-tweaks:1076
+msgid "📁 Categorias"
+msgstr "📁 Categories"
+
+#: usr/bin/voidbr-gnome-tweaks:1077
+msgid "🧩 Extensões"
+msgstr "🧩 Extensions"
+
+#: usr/bin/voidbr-gnome-tweaks:1078
+msgid "⏱️ Diagnóstico"
+msgstr "⏱️ Diagnostics"
+
+#: usr/bin/voidbr-gnome-tweaks:1090
+msgid "🌐 Idioma e região"
+msgstr "🌐 Language and region"
+
+#: usr/bin/voidbr-gnome-tweaks:1095
+#, python-format
+msgid "aba Idioma e região desligada: %s"
+msgstr "Language and region tab turned off: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1108
+msgid "🔐 Tela de login"
+msgstr "🔐 Login screen"
+
+#: usr/bin/voidbr-gnome-tweaks:1114
+#, python-format
+msgid "aba Tela de login desligada: %s"
+msgstr "Login screen tab disabled: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1124
+msgid "🔵 Padrão GNOME"
+msgstr "🔵 GNOME default"
+
+#: usr/bin/voidbr-gnome-tweaks:1127
+msgid "🧭 Clássico (Dash to Dock)"
+msgstr "🧭 Classic (Dash to Dock)"
+
+#: usr/bin/voidbr-gnome-tweaks:1130
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ VoidBR default"
+
+#: usr/bin/voidbr-gnome-tweaks:1133
+msgid "✅ Aplicar"
+msgstr "✅ Apply"
+
+#: usr/bin/voidbr-gnome-tweaks:1222
+msgid "Barra (Dash to Panel)"
+msgstr "Bar (Dash to Panel)"
+
+#: usr/bin/voidbr-gnome-tweaks:1224
+msgid "⚠️ Dash to Panel não instalado: instale o pacote voidbr-gnome-shell-extension-dash-to-panel."
+msgstr "⚠️ Dash to Panel not installed: install the voidbr-gnome-shell-extension-dash-to-panel package."
+
+#: usr/bin/voidbr-gnome-tweaks:1226
+msgid "Barra em ilhas"
+msgstr "Island bar"
+
+#: usr/bin/voidbr-gnome-tweaks:1227
+msgid "apps, extensões, bandeja e relógio separados (tema VoidBR-Tokyonight)"
+msgstr "apps, extensions, tray and clock apart (VoidBR-Tokyonight theme)"
+
+#: usr/bin/voidbr-gnome-tweaks:1228
+msgid "Posição"
+msgstr "Position"
+
+#: usr/bin/voidbr-gnome-tweaks:1229
+msgid "Tamanho da barra"
+msgstr "Bar size"
+
+#: usr/bin/voidbr-gnome-tweaks:1230
+msgid "Comprimento"
+msgstr "Length"
+
+#: usr/bin/voidbr-gnome-tweaks:1231
+msgid "Esconder a barra automaticamente"
+msgstr "Hide the bar automatically"
+
+#: usr/bin/voidbr-gnome-tweaks:1232
+msgid "a barra some quando uma janela encosta nela"
+msgstr "the bar hides when a window touches it"
+
+#: usr/bin/voidbr-gnome-tweaks:1235
+msgid "⚠️ Schema do VoidBR Shell Tweaks não encontrado (voidbr-gnome-config)."
+msgstr "⚠️ VoidBR Shell Tweaks schema not found (voidbr-gnome-config)."
+
+#: usr/bin/voidbr-gnome-tweaks:1236
+msgid "Relógio em duas linhas"
+msgstr "Two-line clock"
+
+#: usr/bin/voidbr-gnome-tweaks:1236
+msgid "hora em cima, data embaixo"
+msgstr "time on top, date below"
+
+#: usr/bin/voidbr-gnome-tweaks:1237
+msgid "Indicador de áreas de trabalho"
+msgstr "Workspace indicator"
+
+#: usr/bin/voidbr-gnome-tweaks:1238
+msgid "pontos numa ilha da barra; some com uma área só"
+msgstr "dots in a bar island; hidden with a single workspace"
+
+#: usr/bin/voidbr-gnome-tweaks:1239
+msgid "Abrir na área de trabalho"
+msgstr "Start on the desktop"
+
+#: usr/bin/voidbr-gnome-tweaks:1240
+msgid "não mostra a Visão Geral depois do login (vale no próximo login)"
+msgstr "does not show the Overview after login (takes effect at the next login)"
+
+#: usr/bin/voidbr-gnome-tweaks:1244
+msgid "Tema"
+msgstr "Theme"
+
+#: usr/bin/voidbr-gnome-tweaks:1248
+msgid "Tema dos apps (GTK3)"
+msgstr "App theme (GTK3)"
+
+#: usr/bin/voidbr-gnome-tweaks:1249
+msgid "os apps GTK4/libadwaita seguem só o estilo e a cor de destaque"
+msgstr "GTK4/libadwaita apps follow only the style and the accent color"
+
+#: usr/bin/voidbr-gnome-tweaks:1250
+msgid "Ícones"
+msgstr "Icons"
+
+#: usr/bin/voidbr-gnome-tweaks:1251
+msgid "Cursor"
+msgstr "Cursor"
+
+#: usr/bin/voidbr-gnome-tweaks:1252
+msgid "Cores"
+msgstr "Colors"
+
+#: usr/bin/voidbr-gnome-tweaks:1253
+msgid "Estilo"
+msgstr "Style"
+
+#: usr/bin/voidbr-gnome-tweaks:1254
+msgid "Cor de destaque"
+msgstr "Accent color"
+
+#: usr/bin/voidbr-gnome-tweaks:1255
+msgid "a mesma de Configurações › Aparência"
+msgstr "the same as Settings › Appearance"
+
+#: usr/bin/voidbr-gnome-tweaks:1256
+msgid "Fontes e janelas"
+msgstr "Fonts and windows"
+
+#: usr/bin/voidbr-gnome-tweaks:1257
+msgid "Fonte da interface"
+msgstr "Interface font"
+
+#: usr/bin/voidbr-gnome-tweaks:1258
+msgid "Fonte monoespaçada"
+msgstr "Monospace font"
+
+#: usr/bin/voidbr-gnome-tweaks:1259
+msgid "Botões da janela"
+msgstr "Window buttons"
+
+#: usr/bin/voidbr-gnome-tweaks:1260
+msgid "Tamanho"
+msgstr "Size"
+
+#: usr/bin/voidbr-gnome-tweaks:1261
+msgid "Escala da interface"
+msgstr "Interface scale"
+
+#: usr/bin/voidbr-gnome-tweaks:1262
+msgid "Aumenta tudo na tela (útil em telas de alta resolução). Só aparecem as escalas que todos os seus monitores aceitam; vale para todos."
+msgstr "Makes everything on screen bigger (useful on high-resolution screens). Only the scales that all your monitors accept are listed; it applies to all of them."
+
+#: usr/bin/voidbr-gnome-tweaks:1265
+msgid "Permitir escalas quebradas (125%, 150%…)"
+msgstr "Allow fractional scaling (125%, 150%…)"
+
+#: usr/bin/voidbr-gnome-tweaks:1266
+msgid "Recurso do GNOME ainda experimental. Depois de ligar e Aplicar, as escalas novas entram na lista (se não entrarem, saia e entre de novo). Apps antigos (X11) podem ficar um pouco borrados."
+msgstr "GNOME feature, still experimental. After turning it on and clicking Apply, the new scales are added to the list (if not, log out and log in again). Old apps (X11) may look a little blurry."
+
+#: usr/bin/voidbr-gnome-tweaks:1276
+msgid "— o GNOME não informou (rodando fora do GNOME?) —"
+msgstr "— GNOME did not report it (running outside GNOME?) —"
+
+#: usr/bin/voidbr-gnome-tweaks:1280
+msgid " (atual)"
+msgstr " (current)"
+
+#: usr/bin/voidbr-gnome-tweaks:1295
+msgid "Slideshow (voidbr-change-gnome-wallpaper)"
+msgstr "Slideshow (voidbr-change-gnome-wallpaper)"
+
+#: usr/bin/voidbr-gnome-tweaks:1297
+msgid "⚠️ voidbr-change-gnome-wallpaper não instalado."
+msgstr "⚠️ voidbr-change-gnome-wallpaper not installed."
+
+#: usr/bin/voidbr-gnome-tweaks:1298
+msgid "Trocar o papel de parede sozinho"
+msgstr "Change the wallpaper automatically"
+
+#: usr/bin/voidbr-gnome-tweaks:1299 usr/bin/voidbr-gnome-tweaks:1609
+msgid "Pasta das imagens"
+msgstr "Image folder"
+
+#: usr/bin/voidbr-gnome-tweaks:1302
+msgid "📂 Escolher…"
+msgstr "📂 Choose…"
+
+#: usr/bin/voidbr-gnome-tweaks:1308
+msgid "Intervalo"
+msgstr "Interval"
+
+#: usr/bin/voidbr-gnome-tweaks:1309
+msgid "Papel fixo"
+msgstr "Fixed wallpaper"
+
+#: usr/bin/voidbr-gnome-tweaks:1310
+msgid "Imagem"
+msgstr "Image"
+
+#: usr/bin/voidbr-gnome-tweaks:1310
+msgid "com uma imagem escolhida, o slideshow fica parado nela"
+msgstr "with an image chosen, the slideshow stays on it"
+
+#: usr/bin/voidbr-gnome-tweaks:1313
+msgid "🖼️ Escolher…"
+msgstr "🖼️ Choose…"
+
+#: usr/bin/voidbr-gnome-tweaks:1315
+msgid "Sem papel fixo"
+msgstr "No fixed wallpaper"
+
+#: usr/bin/voidbr-gnome-tweaks:1321
+msgid "🔒 Esta aba grava em /etc: ao aplicar, o sistema pede a sua senha."
+msgstr "🔒 This tab writes to /etc: when you apply, the system asks for your password."
+
+#: usr/bin/voidbr-gnome-tweaks:1325
+msgid "Grade de apps"
+msgstr "App grid"
+
+#: usr/bin/voidbr-gnome-tweaks:1327
+msgid "⚠️ Schema org.gnome.desktop.app-folders não encontrado (gsettings-desktop-schemas)."
+msgstr "⚠️ Schema org.gnome.desktop.app-folders not found (gsettings-desktop-schemas)."
+
+#: usr/bin/voidbr-gnome-tweaks:1329
+msgid "Organizar apps por categoria"
+msgstr "Organize apps by category"
+
+#: usr/bin/voidbr-gnome-tweaks:1330
+msgid "desligado: volta às pastas do GNOME (Sistema e Utilitários)"
+msgstr "off: back to the GNOME folders (System and Utilities)"
+
+#: usr/bin/voidbr-gnome-tweaks:1331
+msgid "Categorias"
+msgstr "Categories"
+
+#: usr/bin/voidbr-gnome-tweaks:1340
+msgid "Ordem"
+msgstr "Order"
+
+#: usr/bin/voidbr-gnome-tweaks:1341
+msgid "Colocar as categorias no início da grade"
+msgstr "Put the categories at the start of the grid"
+
+#: usr/bin/voidbr-gnome-tweaks:1342
+msgid "reorganiza a grade: categorias primeiro, na ordem acima, e os outros apps em ordem alfabética"
+msgstr "rearranges the grid: categories first, in the order above, then the other apps in alphabetical order"
+
+#: usr/bin/voidbr-gnome-tweaks:1344
+msgid "Pasta vazia não aparece. Para renomear uma pasta ou mover um app para dentro/fora dela, use a própria grade do GNOME."
+msgstr "Empty folders are not shown. To rename a folder or move an app into/out of it, use the GNOME grid itself."
+
+#: usr/bin/voidbr-gnome-tweaks:1362
+msgid "Extensões ligadas"
+msgstr "Enabled extensions"
+
+#: usr/bin/voidbr-gnome-tweaks:1366
+#, python-format
+msgid "%s — não instalada"
+msgstr "%s — not installed"
+
+#: usr/bin/voidbr-gnome-tweaks:1369
+msgid "Dentro das extensões"
+msgstr "Inside the extensions"
+
+#: usr/bin/voidbr-gnome-tweaks:1370
+msgid "GSConnect: serviço ligado"
+msgstr "GSConnect: service on"
+
+#: usr/bin/voidbr-gnome-tweaks:1371
+msgid "desligado: o botão aparece nas configurações rápidas, mas não procura celulares"
+msgstr "off: the button shows in quick settings but does not look for phones"
+
+#: usr/bin/voidbr-gnome-tweaks:1372
+msgid "Forge: mosaico ligado"
+msgstr "Forge: tiling on"
+
+#: usr/bin/voidbr-gnome-tweaks:1373
+msgid "desligado: as janelas ficam soltas, como no GNOME normal"
+msgstr "off: windows float freely, as in regular GNOME"
+
+#: usr/bin/voidbr-gnome-tweaks:1374
+msgid "🧩 Gerenciar extensões…"
+msgstr "🧩 Manage extensions…"
+
+#: usr/bin/voidbr-gnome-tweaks:1381
+msgid "Tempo do login"
+msgstr "Login time"
+
+#: usr/bin/voidbr-gnome-tweaks:1388
+msgid "🔄 Atualizar"
+msgstr "🔄 Refresh"
+
+#: usr/bin/voidbr-gnome-tweaks:1389
+msgid "🧪 Medir extensões uma a uma"
+msgstr "🧪 Measure extensions one by one"
+
+#: usr/bin/voidbr-gnome-tweaks:1390
+msgid "📄 Abrir log da sessão"
+msgstr "📄 Open session log"
+
+#: usr/bin/voidbr-gnome-tweaks:1396
+msgid "“Medir extensões uma a uma”: a cada login uma extensão fica ligada sozinha. Saia e entre na sessão e clique de novo até aparecer a tabela; no fim as suas extensões voltam sozinhas."
+msgstr "“Measure extensions one by one”: at each login only one extension is on. Log out, log in and click again until the table appears; at the end your extensions come back on their own."
+
+#: usr/bin/voidbr-gnome-tweaks:1502
+msgid "— nenhum (slideshow) —"
+msgstr "— none (slideshow) —"
+
+#: usr/bin/voidbr-gnome-tweaks:1508
+msgid "✔ Configurações atuais carregadas."
+msgstr "✔ Current settings loaded."
+
+#: usr/bin/voidbr-gnome-tweaks:1523
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ VoidBR default values loaded. Click ✅ Apply."
+
+#: usr/bin/voidbr-gnome-tweaks:1532
+msgid "Dash to Dock não está instalado"
+msgstr "Dash to Dock is not installed"
+
+#: usr/bin/voidbr-gnome-tweaks:1533
+msgid "Instale o Dash to Dock pelo Extension Manager (botão 🧩 Gerenciar extensões…, na aba Extensões) e clique de novo em 🧭 Clássico."
+msgstr "Install Dash to Dock with Extension Manager (🧩 Manage extensions… button, in the Extensions tab) and click 🧭 Classic again."
+
+#: usr/bin/voidbr-gnome-tweaks:1541
+msgid "🧭 Visual Clássico carregado (barra do GNOME no topo + Dash to Dock). Clique em ✅ Aplicar."
+msgstr "🧭 Classic look loaded (GNOME bar at the top + Dash to Dock). Click ✅ Apply."
+
+#: usr/bin/voidbr-gnome-tweaks:1545
+msgid "Carregar o padrão do GNOME?"
+msgstr "Load the GNOME default?"
+
+#: usr/bin/voidbr-gnome-tweaks:1546
+msgid ""
+"Barra no topo (Dash to Panel desligado), tema Adwaita, destaque azul, relógio de uma linha, Visão Geral no login, pastas do GNOME na grade de apps e nenhuma extensão ligada.\n"
+"\n"
+"Nada é gravado até você clicar em ✅ Aplicar. O papel de parede não muda."
+msgstr ""
+"Bar at the top (Dash to Panel off), Adwaita theme, blue accent, one-line clock, Overview at login, GNOME folders in the app grid and no extensions enabled.\n"
+"\n"
+"Nothing is saved until you click ✅ Apply. The wallpaper does not change."
+
+#: usr/bin/voidbr-gnome-tweaks:1550
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: usr/bin/voidbr-gnome-tweaks:1550
+msgid "Carregar"
+msgstr "Load"
+
+#: usr/bin/voidbr-gnome-tweaks:1559
+msgid "🔵 Valores padrão do GNOME carregados. Clique em ✅ Aplicar."
+msgstr "🔵 GNOME default values loaded. Click ✅ Apply."
+
+#: usr/bin/voidbr-gnome-tweaks:1577
+msgid "🔒 Gravando o papel de parede (pode pedir senha)…"
+msgstr "🔒 Saving the wallpaper (may ask for a password)…"
+
+#: usr/bin/voidbr-gnome-tweaks:1590
+msgid "papel de parede"
+msgstr "wallpaper"
+
+#: usr/bin/voidbr-gnome-tweaks:1593
+#, python-format
+msgid " — o resto foi aplicado: %s."
+msgstr " — the rest was applied: %s."
+
+#: usr/bin/voidbr-gnome-tweaks:1599
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ Nothing changed."
+
+#: usr/bin/voidbr-gnome-tweaks:1603
+msgid " Algumas mudanças valem no próximo login."
+msgstr " Some changes take effect at the next login."
+
+#: usr/bin/voidbr-gnome-tweaks:1604
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr "✅ Applied: %s."
+
+#: usr/bin/voidbr-gnome-tweaks:1625
+msgid "Papel de parede fixo"
+msgstr "Fixed wallpaper"
+
+#: usr/bin/voidbr-gnome-tweaks:1626
+msgid "Imagens"
+msgstr "Images"
+
+#: usr/bin/voidbr-gnome-tweaks:1651
+msgid "⚠️ Extension Manager não está instalado."
+msgstr "⚠️ Extension Manager is not installed."
+
+#: usr/bin/voidbr-gnome-tweaks:1655
+msgid "voidbr-gnome-diag não encontrado (voidbr-gnome-config)."
+msgstr "voidbr-gnome-diag not found (voidbr-gnome-config)."
+
+#: usr/bin/voidbr-gnome-tweaks:1661
+#, python-format
+msgid "erro ao rodar voidbr-gnome-diag: %s"
+msgstr "error running voidbr-gnome-diag: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1674
+#, python-format
+msgid "⚠️ Log não encontrado: %s"
+msgstr "⚠️ Log not found: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1710
+msgid ""
+"Ajustes do GNOME do VoidBR:\n"
+"barra em ilhas, aparência, papel de parede,\n"
+"categorias, extensões e tempo do login."
+msgstr ""
+"VoidBR GNOME tweaks:\n"
+"island bar, appearance, wallpaper,\n"
+"categories, extensions and login time."
+
+#: usr/bin/voidbr-gnome-tweaks:1739
+msgid ""
+"Uso: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+"                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"
+msgstr ""
+"Usage: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+"                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"
+
+#: usr/bin/voidbr-gnome-tweaks:1744
+msgid "Dash to Dock não está instalado: instale pelo Extension Manager."
+msgstr "Dash to Dock is not installed: install it with Extension Manager."
+
+#: usr/bin/voidbr-gnome-tweaks:1749
+msgid "Aplicado: "
+msgstr "Applied: "
+
+#: usr/bin/voidbr-gnome-tweaks:1749
+msgid "nada mudou"
+msgstr "nothing changed"

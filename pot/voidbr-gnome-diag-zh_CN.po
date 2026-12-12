@@ -1,0 +1,95 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-gnome-diag package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-gnome-diag\n"
+"POT-Creation-Date: 2026-12-12 09:08-0400\n"
+"PO-Revision-Date: 2026-12-12 09:08-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: zh_CN <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-gnome-diag:69
+msgid "Não achei os horários do login. Saia, entre na sessão e rode de novo."
+msgstr "找不到登录时间。请注销、重新登录后再运行。"
+
+#: usr/bin/voidbr-gnome-diag:73
+msgid "Login atual"
+msgstr "本次登录"
+
+#: usr/bin/voidbr-gnome-diag:74
+msgid "sessão iniciada:"
+msgstr "会话开始："
+
+#: usr/bin/voidbr-gnome-diag:75
+msgid "GNOME Shell iniciando:"
+msgstr "GNOME Shell 启动："
+
+#: usr/bin/voidbr-gnome-diag:76
+msgid "área de trabalho pronta:"
+msgstr "桌面就绪："
+
+#: usr/bin/voidbr-gnome-diag:77
+msgid "total: %.1f s"
+msgstr "总计：%.1f 秒"
+
+#: usr/bin/voidbr-gnome-diag:80 usr/bin/voidbr-gnome-diag:82
+msgid "extensões: %s"
+msgstr "扩展：%s"
+
+#: usr/bin/voidbr-gnome-diag:80 usr/bin/voidbr-gnome-diag:148
+msgid "desligadas"
+msgstr "已关闭"
+
+#: usr/bin/voidbr-gnome-diag:82
+msgid "ligadas"
+msgstr "已开启"
+
+#: usr/bin/voidbr-gnome-diag:105
+msgid "Teste iniciado: %s extensões para medir."
+msgstr "测试开始：需要测量 %s 个扩展。"
+
+#: usr/bin/voidbr-gnome-diag:106 usr/bin/voidbr-gnome-diag:125
+msgid "Saia e entre na sessão, depois rode de novo: voidbr-gnome-diag teste"
+msgstr "请注销并重新登录，然后再次运行：voidbr-gnome-diag teste"
+
+#: usr/bin/voidbr-gnome-diag:112
+msgid "Não consegui medir este login. Saia, entre na sessão e rode de novo."
+msgstr "无法测量本次登录。请注销、重新登录后再运行。"
+
+#: usr/bin/voidbr-gnome-diag:116 usr/bin/voidbr-gnome-diag:135
+msgid "nenhuma extensão"
+msgstr "无扩展"
+
+#: usr/bin/voidbr-gnome-diag:117
+msgid "medido: %s -> %s s"
+msgstr "已测量：%s -> %s 秒"
+
+#: usr/bin/voidbr-gnome-diag:124
+msgid "próxima: %s (faltam %s depois dela)"
+msgstr "下一个：%s（之后还剩 %s 个）"
+
+#: usr/bin/voidbr-gnome-diag:134
+msgid "Resultado (cada extensão sozinha)"
+msgstr "结果（每个扩展单独测量）"
+
+#: usr/bin/voidbr-gnome-diag:138
+msgid "Extensões restauradas. Saia e entre na sessão para voltar ao normal."
+msgstr "扩展已恢复。请注销并重新登录以恢复正常。"
+
+#: usr/bin/voidbr-gnome-diag:148 usr/bin/voidbr-gnome-diag:152
+msgid "Extensões %s. Saia e entre na sessão, depois rode: voidbr-gnome-diag"
+msgstr "扩展：%s。请注销并重新登录，然后运行：voidbr-gnome-diag"
+
+#: usr/bin/voidbr-gnome-diag:152
+msgid "religadas"
+msgstr "已重新开启"
+
+#: usr/bin/voidbr-gnome-diag:155
+msgid "Uso:"
+msgstr "用法："

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-utilitarios da grade de apps do GNOME (voidbr-gnome-config)
+Name=Utilitários
+Name[en]=Utilities
+Name[es]=Utilidades
+Name[fr]=Utilitaires
+Name[it]=Utilità
+Name[de]=Dienstprogramme
+Name[ru]=Утилиты
+Name[ja]=ユーティリティ
+Name[ko]=유틸리티
+Name[zh_CN]=实用工具
+Name[zh_TW]=公用程式
+Icon=folder

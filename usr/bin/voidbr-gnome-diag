@@ -13,6 +13,11 @@
 
 export LC_NUMERIC=C
 
+# textos em pt_BR, traduzidos por /usr/share/locale/<idioma>/LC_MESSAGES/voidbr-gnome-diag.mo
+export TEXTDOMAINDIR=/usr/share/locale
+export TEXTDOMAIN=voidbr-gnome-diag
+type -P gettext >/dev/null 2>&1 || gettext() { printf '%s' "$1"; }
+
 log="${HOME}/.local/share/sddm/wayland-session.log"
 state="${XDG_CACHE_HOME:-$HOME/.cache}/voidbr-gnome-diag"
 
@@ -60,19 +65,21 @@ medir() {
 
 tempo() {
 	local t0 t1 t2
-	read -r t0 t1 t2 < <(medir) || die "Não achei os horários do login. Saia, entre na sessão e rode de novo."
-	[ -n "$t2" ] || die "Não achei os horários do login. Saia, entre na sessão e rode de novo."
+	local sem_hora
+	sem_hora=$(gettext "Não achei os horários do login. Saia, entre na sessão e rode de novo.")
+	read -r t0 t1 t2 < <(medir) || die "$sem_hora"
+	[ -n "$t2" ] || die "$sem_hora"
 
-	echo "${cyan}Login atual${reset}"
-	printf '  sessão iniciada ........... %s\n' "$(date -d "@$t0" +%T.%2N)"
-	printf '  GNOME Shell iniciando ..... %s  (+%.1f s)\n' "$(date -d "@$t1" +%T.%2N)" "$(awk -v a="$t1" -v b="$t0" 'BEGIN { print a - b }')"
-	printf '  área de trabalho pronta ... %s  (+%.1f s)\n' "$(date -d "@$t2" +%T.%2N)" "$(awk -v a="$t2" -v b="$t1" 'BEGIN { print a - b }')"
-	printf '  %stotal: %.1f s%s\n' "$green" "$(awk -v a="$t2" -v b="$t0" 'BEGIN { print a - b }')" "$reset"
+	echo "${cyan}$(gettext "Login atual")${reset}"
+	printf "  $(gettext "sessão iniciada:") %s\n" "$(date -d "@$t0" +%T.%2N)"
+	printf "  $(gettext "GNOME Shell iniciando:") %s  (+%.1f s)\n" "$(date -d "@$t1" +%T.%2N)" "$(awk -v a="$t1" -v b="$t0" 'BEGIN { print a - b }')"
+	printf "  $(gettext "área de trabalho pronta:") %s  (+%.1f s)\n" "$(date -d "@$t2" +%T.%2N)" "$(awk -v a="$t2" -v b="$t1" 'BEGIN { print a - b }')"
+	printf "  %s$(gettext "total: %.1f s")%s\n" "$green" "$(awk -v a="$t2" -v b="$t0" 'BEGIN { print a - b }')" "$reset"
 
 	if [ "$(gsettings get org.gnome.shell disable-user-extensions)" = "true" ]; then
-		echo "  extensões: ${yellow}desligadas${reset}"
+		printf "  $(gettext "extensões: %s")\n" "${yellow}$(gettext "desligadas")${reset}"
 	else
-		echo "  extensões: ligadas"
+		printf "  $(gettext "extensões: %s")\n" "$(gettext "ligadas")"
 	fi
 }
 
@@ -95,24 +102,27 @@ teste() {
 		echo "nenhuma" >"$state/atual"
 		gsettings set org.gnome.shell disable-user-extensions false
 		gsettings set org.gnome.shell enabled-extensions "[]"
-		echo "Teste iniciado: $(wc -l <"$state/fila") extensões para medir."
-		echo "${yellow}Saia e entre na sessão, depois rode de novo: voidbr-gnome-diag teste${reset}"
+		printf "$(gettext "Teste iniciado: %s extensões para medir.")\n" "$(wc -l <"$state/fila")"
+		echo "${yellow}$(gettext "Saia e entre na sessão, depois rode de novo: voidbr-gnome-diag teste")${reset}"
 		return
 	fi
 
 	local atual t proxima
 	atual=$(cat "$state/atual")
-	t=$(total_atual) || die "Não consegui medir este login. Saia, entre na sessão e rode de novo."
+	t=$(total_atual) || die "$(gettext "Não consegui medir este login. Saia, entre na sessão e rode de novo.")"
 	printf '%s %s\n' "$t" "$atual" >>"$state/resultado"
-	echo "medido: ${cyan}${atual}${reset} -> ${t} s"
+	# "nenhuma" é a marca interna do login sem extensão; na tela vai traduzida
+	local nome="$atual"
+	[ "$atual" = "nenhuma" ] && nome=$(gettext "nenhuma extensão")
+	printf "$(gettext "medido: %s -> %s s")\n" "${cyan}${nome}${reset}" "$t"
 
 	proxima=$(head -n1 "$state/fila")
 	if [ -n "$proxima" ]; then
 		sed -i '1d' "$state/fila"
 		echo "$proxima" >"$state/atual"
 		gsettings set org.gnome.shell enabled-extensions "['$proxima']"
-		echo "próxima: ${cyan}${proxima}${reset} (faltam $(wc -l <"$state/fila") depois dela)"
-		echo "${yellow}Saia e entre na sessão, depois rode de novo: voidbr-gnome-diag teste${reset}"
+		printf "$(gettext "próxima: %s (faltam %s depois dela)")\n" "${cyan}${proxima}${reset}" "$(wc -l <"$state/fila")"
+		echo "${yellow}$(gettext "Saia e entre na sessão, depois rode de novo: voidbr-gnome-diag teste")${reset}"
 		return
 	fi
 
@@ -121,10 +131,12 @@ teste() {
 	local base
 	base=$(awk '$2 == "nenhuma" { print $1; exit }' "$state/resultado")
 	echo
-	echo "${cyan}Resultado (cada extensão sozinha)${reset}"
-	sort -rn "$state/resultado" | awk -v b="$base" '{ printf "  %6.1f s  (+%4.1f)  %s\n", $1, $1 - b, $2 }'
+	echo "${cyan}$(gettext "Resultado (cada extensão sozinha)")${reset}"
+	sort -rn "$state/resultado" | awk -v b="$base" -v n="$(gettext "nenhuma extensão")" \
+		'{ printf "  %6.1f s  (+%4.1f)  %s\n", $1, $1 - b, ($2 == "nenhuma" ? n : $2) }'
 	echo
-	echo "Extensões restauradas. Saia e entre na sessão para voltar ao normal."
+	gettext "Extensões restauradas. Saia e entre na sessão para voltar ao normal."
+	echo
 	rm -rf "$state"
 }
 
@@ -133,14 +145,14 @@ case "${1:-}" in
 	teste) teste ;;
 	sem)
 		gsettings set org.gnome.shell disable-user-extensions true
-		echo "Extensões ${yellow}desligadas${reset}. Saia e entre na sessão, depois rode: voidbr-gnome-diag"
+		printf "$(gettext "Extensões %s. Saia e entre na sessão, depois rode: voidbr-gnome-diag")\n" "${yellow}$(gettext "desligadas")${reset}"
 		;;
 	com)
 		gsettings reset org.gnome.shell disable-user-extensions
-		echo "Extensões ${green}religadas${reset}. Saia e entre na sessão, depois rode: voidbr-gnome-diag"
+		printf "$(gettext "Extensões %s. Saia e entre na sessão, depois rode: voidbr-gnome-diag")\n" "${green}$(gettext "religadas")${reset}"
 		;;
 	*)
-		echo "Uso: voidbr-gnome-diag [tempo|teste|sem|com]"
+		echo "$(gettext "Uso:") voidbr-gnome-diag [tempo|teste|sem|com]"
 		exit 1
 		;;
 esac

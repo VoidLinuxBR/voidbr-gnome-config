@@ -1,0 +1,789 @@
+# Chili Tradutor Go - 2.1.31-20261203
+# Copyright (C) 2019-2026 Vilmar Catafesta <vcatafesta@gmail.com>
+# This file is distributed under the same license as the voidbr-gnome-tweaks package.
+msgid ""
+msgstr ""
+"Project-Id-Version: voidbr-gnome-tweaks\n"
+"POT-Creation-Date: 2026-12-12 09:08-0400\n"
+"PO-Revision-Date: 2026-12-12 09:08-0400\n"
+"Last-Translator: Vilmar Catafesta <vcatafesta@gmail.com>\n"
+"Language-Team: ko <https://github.com/chililinux/chili-tradutor-go>\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/bin/voidbr-gnome-tweaks:169
+msgid "barra única com apps, bandeja e relógio"
+msgstr "앱, 트레이, 시계를 담은 하나의 바"
+
+#: usr/bin/voidbr-gnome-tweaks:170
+msgid "dock embaixo, com a barra do GNOME no topo (Clássico)"
+msgstr "아래에 독, 위에 GNOME 바 (클래식)"
+
+#: usr/bin/voidbr-gnome-tweaks:171
+msgid "carrega o tema do Shell (ilhas)"
+msgstr "Shell 테마(아일랜드)를 불러옵니다"
+
+#: usr/bin/voidbr-gnome-tweaks:172
+msgid "relógio em 2 linhas e login sem Visão Geral"
+msgstr "2줄 시계와 현재 활동 없이 로그인"
+
+#: usr/bin/voidbr-gnome-tweaks:174
+msgid "ícones de bandeja dos apps"
+msgstr "앱 트레이 아이콘"
+
+#: usr/bin/voidbr-gnome-tweaks:175
+msgid "lista de extensões no painel"
+msgstr "패널의 확장 목록"
+
+#: usr/bin/voidbr-gnome-tweaks:176
+msgid "integração com o celular (KDE Connect)"
+msgstr "휴대폰 연동 (KDE Connect)"
+
+#: usr/bin/voidbr-gnome-tweaks:177
+msgid "mosaico de janelas"
+msgstr "창 타일"
+
+#: usr/bin/voidbr-gnome-tweaks:184
+msgid "ferramentas da distro (apps chili-*, voidbr-*)"
+msgstr "배포판 도구 (chili-*, voidbr-* 앱)"
+
+#: usr/bin/voidbr-gnome-tweaks:185
+msgid "navegador, e-mail, mensagens"
+msgstr "브라우저, 이메일, 메신저"
+
+#: usr/bin/voidbr-gnome-tweaks:186
+msgid "Escritório"
+msgstr "오피스"
+
+#: usr/bin/voidbr-gnome-tweaks:186
+msgid "documentos, planilhas, calendário"
+msgstr "문서, 스프레드시트, 달력"
+
+#: usr/bin/voidbr-gnome-tweaks:187
+msgid "Gráficos"
+msgstr "그래픽"
+
+#: usr/bin/voidbr-gnome-tweaks:187
+msgid "imagens, desenho, digitalização"
+msgstr "이미지, 그리기, 스캔"
+
+#: usr/bin/voidbr-gnome-tweaks:188
+msgid "Multimídia"
+msgstr "멀티미디어"
+
+#: usr/bin/voidbr-gnome-tweaks:188
+msgid "música, vídeos, câmera"
+msgstr "음악, 동영상, 카메라"
+
+#: usr/bin/voidbr-gnome-tweaks:189
+msgid "Desenvolvimento"
+msgstr "개발"
+
+#: usr/bin/voidbr-gnome-tweaks:189
+msgid "editores e IDEs"
+msgstr "편집기와 IDE"
+
+#: usr/bin/voidbr-gnome-tweaks:190
+msgid "Jogos"
+msgstr "게임"
+
+#: usr/bin/voidbr-gnome-tweaks:191
+msgid "Utilitários"
+msgstr "유틸리티"
+
+#: usr/bin/voidbr-gnome-tweaks:191
+msgid "calculadora, caracteres, relógios"
+msgstr "계산기, 문자, 시계"
+
+#: usr/bin/voidbr-gnome-tweaks:192
+msgid "Sistema"
+msgstr "시스템"
+
+#: usr/bin/voidbr-gnome-tweaks:192
+msgid "terminal, configurações, monitor"
+msgstr "터미널, 설정, 모니터"
+
+#: usr/bin/voidbr-gnome-tweaks:221
+msgid "⬇️ Embaixo"
+msgstr "⬇️ 아래"
+
+#: usr/bin/voidbr-gnome-tweaks:221
+msgid "⬆️ Em cima"
+msgstr "⬆️ 위"
+
+#: usr/bin/voidbr-gnome-tweaks:222
+msgid "⬅️ Esquerda"
+msgstr "⬅️ 왼쪽"
+
+#: usr/bin/voidbr-gnome-tweaks:222
+msgid "➡️ Direita"
+msgstr "➡️ 오른쪽"
+
+#: usr/bin/voidbr-gnome-tweaks:223
+msgid "Dinâmico (do tamanho do conteúdo)"
+msgstr "동적 (내용에 맞춤)"
+
+#: usr/bin/voidbr-gnome-tweaks:223
+msgid "Tela inteira"
+msgstr "전체 화면"
+
+#: usr/bin/voidbr-gnome-tweaks:224
+msgid "🌙 Escuro"
+msgstr "🌙 어둡게"
+
+#: usr/bin/voidbr-gnome-tweaks:224
+msgid "☀️ Claro"
+msgstr "☀️ 밝게"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🔵 Azul"
+msgstr "🔵 파랑"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🩵 Turquesa"
+msgstr "🩵 청록"
+
+#: usr/bin/voidbr-gnome-tweaks:225
+msgid "🟢 Verde"
+msgstr "🟢 초록"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🟡 Amarelo"
+msgstr "🟡 노랑"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🟠 Laranja"
+msgstr "🟠 주황"
+
+#: usr/bin/voidbr-gnome-tweaks:226
+msgid "🔴 Vermelho"
+msgstr "🔴 빨강"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "🩷 Rosa"
+msgstr "🩷 분홍"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "🟣 Roxo"
+msgstr "🟣 보라"
+
+#: usr/bin/voidbr-gnome-tweaks:227
+msgid "⚪ Ardósia"
+msgstr "⚪ 슬레이트"
+
+#: usr/bin/voidbr-gnome-tweaks:228
+msgid "Direita: – □ ✕"
+msgstr "오른쪽: – □ ✕"
+
+#: usr/bin/voidbr-gnome-tweaks:229
+msgid "Direita: só ✕ (padrão GNOME)"
+msgstr "오른쪽: ✕만 (GNOME 기본값)"
+
+#: usr/bin/voidbr-gnome-tweaks:230
+msgid "Esquerda: ✕ – □ (estilo Mac)"
+msgstr "왼쪽: ✕ – □ (Mac 스타일)"
+
+#: usr/bin/voidbr-gnome-tweaks:550
+msgid "voidbr-change-gnome-wallpaper não está instalado."
+msgstr "voidbr-change-gnome-wallpaper가 설치되어 있지 않습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:556
+#, python-format
+msgid "falha ao chamar o pkexec: %s"
+msgstr "pkexec 호출 실패: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:558
+msgid "papel de parede gravado"
+msgstr "배경 화면 저장됨"
+
+#: usr/bin/voidbr-gnome-tweaks:560
+msgid "senha cancelada: papel de parede não foi gravado"
+msgstr "암호 입력 취소: 배경 화면을 저장하지 않았습니다"
+
+#: usr/bin/voidbr-gnome-tweaks:561
+msgid "erro ao gravar o papel de parede"
+msgstr "배경 화면 저장 중 오류"
+
+#: usr/bin/voidbr-gnome-tweaks:725
+msgid "o GNOME não respondeu (DisplayConfig)"
+msgstr "GNOME이 응답하지 않았습니다 (DisplayConfig)"
+
+#: usr/bin/voidbr-gnome-tweaks:891 usr/bin/voidbr-gnome-tweaks:1602
+msgid "extensões"
+msgstr "확장"
+
+#: usr/bin/voidbr-gnome-tweaks:903
+msgid "posição da barra"
+msgstr "바 위치"
+
+#: usr/bin/voidbr-gnome-tweaks:906
+msgid "tamanho da barra"
+msgstr "바 크기"
+
+#: usr/bin/voidbr-gnome-tweaks:910
+msgid "comprimento da barra"
+msgstr "바 길이"
+
+#: usr/bin/voidbr-gnome-tweaks:913
+msgid "esconder a barra"
+msgstr "바 숨기기"
+
+#: usr/bin/voidbr-gnome-tweaks:916
+msgid "relógio"
+msgstr "시계"
+
+#: usr/bin/voidbr-gnome-tweaks:919
+msgid "indicador de áreas de trabalho"
+msgstr "작업 공간 표시기"
+
+#: usr/bin/voidbr-gnome-tweaks:921
+msgid "lugar do indicador na barra"
+msgstr "바에서 표시기 위치"
+
+#: usr/bin/voidbr-gnome-tweaks:924 usr/bin/voidbr-gnome-tweaks:1602
+msgid "Visão Geral no login"
+msgstr "로그인 시 현재 활동"
+
+#: usr/bin/voidbr-gnome-tweaks:928
+msgid "ícones"
+msgstr "아이콘"
+
+#: usr/bin/voidbr-gnome-tweaks:931
+msgid "cor de destaque"
+msgstr "강조 색"
+
+#: usr/bin/voidbr-gnome-tweaks:933
+msgid "fonte mono"
+msgstr "고정폭 글꼴"
+
+#: usr/bin/voidbr-gnome-tweaks:934
+msgid "botões da janela"
+msgstr "창 단추"
+
+#: usr/bin/voidbr-gnome-tweaks:942
+msgid "escalas quebradas "
+msgstr "분수 배율 "
+
+#: usr/bin/voidbr-gnome-tweaks:946
+#, python-format
+msgid "escala da interface (%s)"
+msgstr "인터페이스 배율 (%s)"
+
+#: usr/bin/voidbr-gnome-tweaks:948
+#, python-format
+msgid "⚠️ escala não mudou: %s"
+msgstr "⚠️ 배율이 바뀌지 않았습니다: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:953
+msgid "serviço do GSConnect"
+msgstr "GSConnect 서비스"
+
+#: usr/bin/voidbr-gnome-tweaks:956
+msgid "mosaico do Forge"
+msgstr "Forge 타일"
+
+#: usr/bin/voidbr-gnome-tweaks:965
+msgid "ordem da grade"
+msgstr "그리드 순서"
+
+#: usr/bin/voidbr-gnome-tweaks:969
+msgid "favoritos do VoidBR na barra"
+msgstr "바의 VoidBR 즐겨찾기"
+
+#: usr/bin/voidbr-gnome-tweaks:1028
+msgid "Diminuir a fonte (Ctrl -)"
+msgstr "글꼴 작게 (Ctrl -)"
+
+#: usr/bin/voidbr-gnome-tweaks:1029
+msgid "Tamanho normal (Ctrl 0)"
+msgstr "기본 크기 (Ctrl 0)"
+
+#: usr/bin/voidbr-gnome-tweaks:1030
+msgid "Aumentar a fonte (Ctrl +)"
+msgstr "글꼴 크게 (Ctrl +)"
+
+#: usr/bin/voidbr-gnome-tweaks:1038
+msgid "ℹ️ Sobre / Créditos"
+msgstr "ℹ️ 정보 / 만든 사람"
+
+#: usr/bin/voidbr-gnome-tweaks:1061
+msgid "🛠️ VoidBR GNOME Tweaks"
+msgstr "🛠️ VoidBR GNOME Tweaks"
+
+#: usr/bin/voidbr-gnome-tweaks:1064
+msgid "Barra em ilhas, aparência, papel de parede, categorias, extensões e tempo do login"
+msgstr "아일랜드 바, 모양, 배경 화면, 카테고리, 확장, 로그인 시간"
+
+#: usr/bin/voidbr-gnome-tweaks:1073
+msgid "🧱 Barra"
+msgstr "🧱 바"
+
+#: usr/bin/voidbr-gnome-tweaks:1074
+msgid "🎨 Aparência"
+msgstr "🎨 모양"
+
+#: usr/bin/voidbr-gnome-tweaks:1075
+msgid "🖼️ Papel de parede"
+msgstr "🖼️ 배경 화면"
+
+#: usr/bin/voidbr-gnome-tweaks:1076
+msgid "📁 Categorias"
+msgstr "📁 카테고리"
+
+#: usr/bin/voidbr-gnome-tweaks:1077
+msgid "🧩 Extensões"
+msgstr "🧩 확장"
+
+#: usr/bin/voidbr-gnome-tweaks:1078
+msgid "⏱️ Diagnóstico"
+msgstr "⏱️ 진단"
+
+#: usr/bin/voidbr-gnome-tweaks:1090
+msgid "🌐 Idioma e região"
+msgstr "🌐 언어 및 지역"
+
+#: usr/bin/voidbr-gnome-tweaks:1095
+#, python-format
+msgid "aba Idioma e região desligada: %s"
+msgstr "언어 및 지역 탭 꺼짐: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1108
+msgid "🔐 Tela de login"
+msgstr "🔐 로그인 화면"
+
+#: usr/bin/voidbr-gnome-tweaks:1114
+#, python-format
+msgid "aba Tela de login desligada: %s"
+msgstr "로그인 화면 탭 비활성화: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1124
+msgid "🔵 Padrão GNOME"
+msgstr "🔵 GNOME 기본값"
+
+#: usr/bin/voidbr-gnome-tweaks:1127
+msgid "🧭 Clássico (Dash to Dock)"
+msgstr "🧭 클래식 (Dash to Dock)"
+
+#: usr/bin/voidbr-gnome-tweaks:1130
+msgid "↩️ Padrão VoidBR"
+msgstr "↩️ VoidBR 기본값"
+
+#: usr/bin/voidbr-gnome-tweaks:1133
+msgid "✅ Aplicar"
+msgstr "✅ 적용"
+
+#: usr/bin/voidbr-gnome-tweaks:1222
+msgid "Barra (Dash to Panel)"
+msgstr "바 (Dash to Panel)"
+
+#: usr/bin/voidbr-gnome-tweaks:1224
+msgid "⚠️ Dash to Panel não instalado: instale o pacote voidbr-gnome-shell-extension-dash-to-panel."
+msgstr "⚠️ Dash to Panel이 설치되지 않았습니다. voidbr-gnome-shell-extension-dash-to-panel 패키지를 설치하세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1226
+msgid "Barra em ilhas"
+msgstr "아일랜드 바"
+
+#: usr/bin/voidbr-gnome-tweaks:1227
+msgid "apps, extensões, bandeja e relógio separados (tema VoidBR-Tokyonight)"
+msgstr "앱, 확장, 트레이, 시계를 따로 표시 (VoidBR-Tokyonight 테마)"
+
+#: usr/bin/voidbr-gnome-tweaks:1228
+msgid "Posição"
+msgstr "위치"
+
+#: usr/bin/voidbr-gnome-tweaks:1229
+msgid "Tamanho da barra"
+msgstr "바 크기"
+
+#: usr/bin/voidbr-gnome-tweaks:1230
+msgid "Comprimento"
+msgstr "길이"
+
+#: usr/bin/voidbr-gnome-tweaks:1231
+msgid "Esconder a barra automaticamente"
+msgstr "바 자동 숨기기"
+
+#: usr/bin/voidbr-gnome-tweaks:1232
+msgid "a barra some quando uma janela encosta nela"
+msgstr "창이 닿으면 바가 숨겨집니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1235
+msgid "⚠️ Schema do VoidBR Shell Tweaks não encontrado (voidbr-gnome-config)."
+msgstr "⚠️ VoidBR Shell Tweaks 스키마를 찾을 수 없습니다 (voidbr-gnome-config)."
+
+#: usr/bin/voidbr-gnome-tweaks:1236
+msgid "Relógio em duas linhas"
+msgstr "두 줄 시계"
+
+#: usr/bin/voidbr-gnome-tweaks:1236
+msgid "hora em cima, data embaixo"
+msgstr "위에 시간, 아래에 날짜"
+
+#: usr/bin/voidbr-gnome-tweaks:1237
+msgid "Indicador de áreas de trabalho"
+msgstr "작업 공간 표시기"
+
+#: usr/bin/voidbr-gnome-tweaks:1238
+msgid "pontos numa ilha da barra; some com uma área só"
+msgstr "바의 아일랜드에 점으로 표시, 작업 공간이 하나면 숨김"
+
+#: usr/bin/voidbr-gnome-tweaks:1239
+msgid "Abrir na área de trabalho"
+msgstr "바탕 화면으로 시작"
+
+#: usr/bin/voidbr-gnome-tweaks:1240
+msgid "não mostra a Visão Geral depois do login (vale no próximo login)"
+msgstr "로그인 후 현재 활동을 보여 주지 않음 (다음 로그인부터 적용)"
+
+#: usr/bin/voidbr-gnome-tweaks:1244
+msgid "Tema"
+msgstr "테마"
+
+#: usr/bin/voidbr-gnome-tweaks:1248
+msgid "Tema dos apps (GTK3)"
+msgstr "앱 테마 (GTK3)"
+
+#: usr/bin/voidbr-gnome-tweaks:1249
+msgid "os apps GTK4/libadwaita seguem só o estilo e a cor de destaque"
+msgstr "GTK4/libadwaita 앱은 스타일과 강조 색만 따릅니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1250
+msgid "Ícones"
+msgstr "아이콘"
+
+#: usr/bin/voidbr-gnome-tweaks:1251
+msgid "Cursor"
+msgstr "커서"
+
+#: usr/bin/voidbr-gnome-tweaks:1252
+msgid "Cores"
+msgstr "색상"
+
+#: usr/bin/voidbr-gnome-tweaks:1253
+msgid "Estilo"
+msgstr "스타일"
+
+#: usr/bin/voidbr-gnome-tweaks:1254
+msgid "Cor de destaque"
+msgstr "강조 색상"
+
+#: usr/bin/voidbr-gnome-tweaks:1255
+msgid "a mesma de Configurações › Aparência"
+msgstr "설정 › 모양과 같음"
+
+#: usr/bin/voidbr-gnome-tweaks:1256
+msgid "Fontes e janelas"
+msgstr "글꼴과 창"
+
+#: usr/bin/voidbr-gnome-tweaks:1257
+msgid "Fonte da interface"
+msgstr "인터페이스 글꼴"
+
+#: usr/bin/voidbr-gnome-tweaks:1258
+msgid "Fonte monoespaçada"
+msgstr "고정폭 글꼴"
+
+#: usr/bin/voidbr-gnome-tweaks:1259
+msgid "Botões da janela"
+msgstr "창 버튼"
+
+#: usr/bin/voidbr-gnome-tweaks:1260
+msgid "Tamanho"
+msgstr "크기"
+
+#: usr/bin/voidbr-gnome-tweaks:1261
+msgid "Escala da interface"
+msgstr "인터페이스 배율"
+
+#: usr/bin/voidbr-gnome-tweaks:1262
+msgid "Aumenta tudo na tela (útil em telas de alta resolução). Só aparecem as escalas que todos os seus monitores aceitam; vale para todos."
+msgstr "화면의 모든 것을 크게 합니다 (고해상도 화면에 유용). 모든 모니터가 지원하는 배율만 표시되며 모두에 적용됩니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1265
+msgid "Permitir escalas quebradas (125%, 150%…)"
+msgstr "분수 배율 허용 (125%, 150%…)"
+
+#: usr/bin/voidbr-gnome-tweaks:1266
+msgid "Recurso do GNOME ainda experimental. Depois de ligar e Aplicar, as escalas novas entram na lista (se não entrarem, saia e entre de novo). Apps antigos (X11) podem ficar um pouco borrados."
+msgstr "아직 실험 중인 GNOME 기능입니다. 켜고 적용하면 새 배율이 목록에 추가됩니다 (추가되지 않으면 로그아웃한 뒤 다시 로그인하세요). 오래된 앱(X11)은 조금 흐릿해 보일 수 있습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1276
+msgid "— o GNOME não informou (rodando fora do GNOME?) —"
+msgstr "— GNOME이 알려 주지 않았습니다 (GNOME 밖에서 실행 중?) —"
+
+#: usr/bin/voidbr-gnome-tweaks:1280
+msgid " (atual)"
+msgstr " (현재)"
+
+#: usr/bin/voidbr-gnome-tweaks:1295
+msgid "Slideshow (voidbr-change-gnome-wallpaper)"
+msgstr "슬라이드 쇼 (voidbr-change-gnome-wallpaper)"
+
+#: usr/bin/voidbr-gnome-tweaks:1297
+msgid "⚠️ voidbr-change-gnome-wallpaper não instalado."
+msgstr "⚠️ voidbr-change-gnome-wallpaper가 설치되지 않았습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1298
+msgid "Trocar o papel de parede sozinho"
+msgstr "배경 화면 자동으로 바꾸기"
+
+#: usr/bin/voidbr-gnome-tweaks:1299 usr/bin/voidbr-gnome-tweaks:1609
+msgid "Pasta das imagens"
+msgstr "이미지 폴더"
+
+#: usr/bin/voidbr-gnome-tweaks:1302
+msgid "📂 Escolher…"
+msgstr "📂 선택…"
+
+#: usr/bin/voidbr-gnome-tweaks:1308
+msgid "Intervalo"
+msgstr "간격"
+
+#: usr/bin/voidbr-gnome-tweaks:1309
+msgid "Papel fixo"
+msgstr "고정 배경 화면"
+
+#: usr/bin/voidbr-gnome-tweaks:1310
+msgid "Imagem"
+msgstr "이미지"
+
+#: usr/bin/voidbr-gnome-tweaks:1310
+msgid "com uma imagem escolhida, o slideshow fica parado nela"
+msgstr "이미지를 고르면 슬라이드 쇼가 그 이미지에 멈춥니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1313
+msgid "🖼️ Escolher…"
+msgstr "🖼️ 선택…"
+
+#: usr/bin/voidbr-gnome-tweaks:1315
+msgid "Sem papel fixo"
+msgstr "고정 배경 화면 없음"
+
+#: usr/bin/voidbr-gnome-tweaks:1321
+msgid "🔒 Esta aba grava em /etc: ao aplicar, o sistema pede a sua senha."
+msgstr "🔒 이 탭은 /etc에 기록합니다. 적용하면 암호를 묻습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1325
+msgid "Grade de apps"
+msgstr "앱 그리드"
+
+#: usr/bin/voidbr-gnome-tweaks:1327
+msgid "⚠️ Schema org.gnome.desktop.app-folders não encontrado (gsettings-desktop-schemas)."
+msgstr "⚠️ org.gnome.desktop.app-folders 스키마를 찾을 수 없습니다 (gsettings-desktop-schemas)."
+
+#: usr/bin/voidbr-gnome-tweaks:1329
+msgid "Organizar apps por categoria"
+msgstr "앱을 카테고리별로 정리"
+
+#: usr/bin/voidbr-gnome-tweaks:1330
+msgid "desligado: volta às pastas do GNOME (Sistema e Utilitários)"
+msgstr "끔: GNOME 폴더(시스템, 유틸리티)로 돌아갑니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1331
+msgid "Categorias"
+msgstr "카테고리"
+
+#: usr/bin/voidbr-gnome-tweaks:1340
+msgid "Ordem"
+msgstr "순서"
+
+#: usr/bin/voidbr-gnome-tweaks:1341
+msgid "Colocar as categorias no início da grade"
+msgstr "카테고리를 그리드 맨 앞에 두기"
+
+#: usr/bin/voidbr-gnome-tweaks:1342
+msgid "reorganiza a grade: categorias primeiro, na ordem acima, e os outros apps em ordem alfabética"
+msgstr "그리드를 다시 정렬합니다: 위 순서대로 카테고리를 먼저, 그다음 나머지 앱을 알파벳 순으로"
+
+#: usr/bin/voidbr-gnome-tweaks:1344
+msgid "Pasta vazia não aparece. Para renomear uma pasta ou mover um app para dentro/fora dela, use a própria grade do GNOME."
+msgstr "빈 폴더는 보이지 않습니다. 폴더 이름을 바꾸거나 앱을 넣고 빼려면 GNOME 그리드에서 직접 하세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1362
+msgid "Extensões ligadas"
+msgstr "켜진 확장"
+
+#: usr/bin/voidbr-gnome-tweaks:1366
+#, python-format
+msgid "%s — não instalada"
+msgstr "%s — 설치되지 않음"
+
+#: usr/bin/voidbr-gnome-tweaks:1369
+msgid "Dentro das extensões"
+msgstr "확장 내부"
+
+#: usr/bin/voidbr-gnome-tweaks:1370
+msgid "GSConnect: serviço ligado"
+msgstr "GSConnect: 서비스 켜기"
+
+#: usr/bin/voidbr-gnome-tweaks:1371
+msgid "desligado: o botão aparece nas configurações rápidas, mas não procura celulares"
+msgstr "끔: 빠른 설정에 단추는 보이지만 휴대폰을 찾지 않습니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1372
+msgid "Forge: mosaico ligado"
+msgstr "Forge: 타일 켜기"
+
+#: usr/bin/voidbr-gnome-tweaks:1373
+msgid "desligado: as janelas ficam soltas, como no GNOME normal"
+msgstr "끔: 일반 GNOME처럼 창이 자유롭게 놓입니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1374
+msgid "🧩 Gerenciar extensões…"
+msgstr "🧩 확장 관리…"
+
+#: usr/bin/voidbr-gnome-tweaks:1381
+msgid "Tempo do login"
+msgstr "로그인 시간"
+
+#: usr/bin/voidbr-gnome-tweaks:1388
+msgid "🔄 Atualizar"
+msgstr "🔄 새로 고침"
+
+#: usr/bin/voidbr-gnome-tweaks:1389
+msgid "🧪 Medir extensões uma a uma"
+msgstr "🧪 확장을 하나씩 측정"
+
+#: usr/bin/voidbr-gnome-tweaks:1390
+msgid "📄 Abrir log da sessão"
+msgstr "📄 세션 로그 열기"
+
+#: usr/bin/voidbr-gnome-tweaks:1396
+msgid "“Medir extensões uma a uma”: a cada login uma extensão fica ligada sozinha. Saia e entre na sessão e clique de novo até aparecer a tabela; no fim as suas extensões voltam sozinhas."
+msgstr "“확장을 하나씩 측정”: 로그인할 때마다 확장 하나만 켜집니다. 로그아웃 후 다시 로그인해 표가 나올 때까지 다시 누르세요. 끝나면 확장이 저절로 돌아옵니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1502
+msgid "— nenhum (slideshow) —"
+msgstr "— 없음 (슬라이드 쇼) —"
+
+#: usr/bin/voidbr-gnome-tweaks:1508
+msgid "✔ Configurações atuais carregadas."
+msgstr "✔ 현재 설정을 불러왔습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1523
+msgid "↩️ Valores padrão do VoidBR carregados. Clique em ✅ Aplicar."
+msgstr "↩️ VoidBR 기본값을 불러왔습니다. ✅ 적용을 누르세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1532
+msgid "Dash to Dock não está instalado"
+msgstr "Dash to Dock이 설치되어 있지 않습니다"
+
+#: usr/bin/voidbr-gnome-tweaks:1533
+msgid "Instale o Dash to Dock pelo Extension Manager (botão 🧩 Gerenciar extensões…, na aba Extensões) e clique de novo em 🧭 Clássico."
+msgstr "Extension Manager로 Dash to Dock을 설치하고 (확장 탭의 🧩 확장 관리… 단추) 🧭 클래식을 다시 누르세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1541
+msgid "🧭 Visual Clássico carregado (barra do GNOME no topo + Dash to Dock). Clique em ✅ Aplicar."
+msgstr "🧭 클래식 모양을 불러왔습니다 (위에 GNOME 바 + Dash to Dock). ✅ 적용을 누르세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1545
+msgid "Carregar o padrão do GNOME?"
+msgstr "GNOME 기본값을 불러올까요?"
+
+#: usr/bin/voidbr-gnome-tweaks:1546
+msgid ""
+"Barra no topo (Dash to Panel desligado), tema Adwaita, destaque azul, relógio de uma linha, Visão Geral no login, pastas do GNOME na grade de apps e nenhuma extensão ligada.\n"
+"\n"
+"Nada é gravado até você clicar em ✅ Aplicar. O papel de parede não muda."
+msgstr ""
+"위쪽 바 (Dash to Panel 끔), Adwaita 테마, 파란 강조 색, 한 줄 시계, 로그인 시 현재 활동, 앱 그리드의 GNOME 폴더, 켜진 확장 없음.\n"
+"\n"
+"✅ 적용을 누를 때까지 아무것도 저장되지 않습니다. 배경 화면은 바뀌지 않습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1550
+msgid "Cancelar"
+msgstr "취소"
+
+#: usr/bin/voidbr-gnome-tweaks:1550
+msgid "Carregar"
+msgstr "불러오기"
+
+#: usr/bin/voidbr-gnome-tweaks:1559
+msgid "🔵 Valores padrão do GNOME carregados. Clique em ✅ Aplicar."
+msgstr "🔵 GNOME 기본값을 불러왔습니다. ✅ 적용을 누르세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1577
+msgid "🔒 Gravando o papel de parede (pode pedir senha)…"
+msgstr "🔒 배경 화면을 저장하는 중 (암호를 물을 수 있습니다)…"
+
+#: usr/bin/voidbr-gnome-tweaks:1590
+msgid "papel de parede"
+msgstr "배경 화면"
+
+#: usr/bin/voidbr-gnome-tweaks:1593
+#, python-format
+msgid " — o resto foi aplicado: %s."
+msgstr " — 나머지는 적용했습니다: %s."
+
+#: usr/bin/voidbr-gnome-tweaks:1599
+msgid "ℹ️ Nada mudou."
+msgstr "ℹ️ 바뀐 것이 없습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1603
+msgid " Algumas mudanças valem no próximo login."
+msgstr " 일부 변경은 다음 로그인부터 적용됩니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1604
+#, python-format
+msgid "✅ Aplicado: %s."
+msgstr "✅ 적용됨: %s."
+
+#: usr/bin/voidbr-gnome-tweaks:1625
+msgid "Papel de parede fixo"
+msgstr "고정 배경 화면"
+
+#: usr/bin/voidbr-gnome-tweaks:1626
+msgid "Imagens"
+msgstr "이미지"
+
+#: usr/bin/voidbr-gnome-tweaks:1651
+msgid "⚠️ Extension Manager não está instalado."
+msgstr "⚠️ Extension Manager가 설치되어 있지 않습니다."
+
+#: usr/bin/voidbr-gnome-tweaks:1655
+msgid "voidbr-gnome-diag não encontrado (voidbr-gnome-config)."
+msgstr "voidbr-gnome-diag를 찾을 수 없습니다 (voidbr-gnome-config)."
+
+#: usr/bin/voidbr-gnome-tweaks:1661
+#, python-format
+msgid "erro ao rodar voidbr-gnome-diag: %s"
+msgstr "voidbr-gnome-diag 실행 오류: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1674
+#, python-format
+msgid "⚠️ Log não encontrado: %s"
+msgstr "⚠️ 로그를 찾을 수 없습니다: %s"
+
+#: usr/bin/voidbr-gnome-tweaks:1710
+msgid ""
+"Ajustes do GNOME do VoidBR:\n"
+"barra em ilhas, aparência, papel de parede,\n"
+"categorias, extensões e tempo do login."
+msgstr ""
+"VoidBR GNOME 조정:\n"
+"아일랜드 바, 모양, 배경 화면,\n"
+"카테고리, 확장, 로그인 시간."
+
+#: usr/bin/voidbr-gnome-tweaks:1739
+msgid ""
+"Uso: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+"                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"
+msgstr ""
+"사용법: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+"                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"
+
+#: usr/bin/voidbr-gnome-tweaks:1744
+msgid "Dash to Dock não está instalado: instale pelo Extension Manager."
+msgstr "Dash to Dock이 설치되어 있지 않습니다. Extension Manager로 설치하세요."
+
+#: usr/bin/voidbr-gnome-tweaks:1749
+msgid "Aplicado: "
+msgstr "적용됨: "
+
+#: usr/bin/voidbr-gnome-tweaks:1749
+msgid "nada mudou"
+msgstr "바뀐 것 없음"

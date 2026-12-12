@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-escritorio da grade de apps do GNOME (voidbr-gnome-config)
+Name=Escritório
+Name[en]=Office
+Name[es]=Oficina
+Name[fr]=Bureautique
+Name[it]=Ufficio
+Name[de]=Büro
+Name[ru]=Офис
+Name[ja]=オフィス
+Name[ko]=오피스
+Name[zh_CN]=办公
+Name[zh_TW]=辦公
+Icon=folder

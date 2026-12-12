@@ -14,6 +14,8 @@ tiling-mode-enabled=false
 # Grade de apps organizada por categoria (pastas). A pasta VoidBR junta os apps
 # chili-*, voidbr-* e org.voidbr.*: a lista deles (e a exclusão nas outras pastas)
 # fica no 20-voidbr-gnome-apps, gerado no post_install. Pasta vazia não aparece.
+# O nome de cada pasta (menos a VoidBR) vem do /usr/share/desktop-directories/
+# X-VoidBR-*.directory, no idioma da sessão (translate=true).
 # O voidbr-gnome-tweaks (aba Categorias) liga/desliga cada uma por usuário.
 [org/gnome/desktop/app-folders]
 folder-children=['voidbr-voidbr', 'voidbr-internet', 'voidbr-escritorio', 'voidbr-graficos', 'voidbr-multimidia', 'voidbr-desenvolvimento', 'voidbr-jogos', 'voidbr-utilitarios', 'voidbr-sistema']
@@ -23,43 +25,43 @@ name='VoidBR'
 translate=false
 
 [org/gnome/desktop/app-folders/folders/voidbr-internet]
-name='Internet'
-translate=false
+name='X-VoidBR-Internet.directory'
+translate=true
 categories=['Network']
 
 [org/gnome/desktop/app-folders/folders/voidbr-escritorio]
-name='Escritório'
-translate=false
+name='X-VoidBR-Escritorio.directory'
+translate=true
 categories=['Office']
 
 [org/gnome/desktop/app-folders/folders/voidbr-graficos]
-name='Gráficos'
-translate=false
+name='X-VoidBR-Graficos.directory'
+translate=true
 categories=['Graphics']
 
 [org/gnome/desktop/app-folders/folders/voidbr-multimidia]
-name='Multimídia'
-translate=false
+name='X-VoidBR-Multimidia.directory'
+translate=true
 categories=['AudioVideo']
 
 [org/gnome/desktop/app-folders/folders/voidbr-desenvolvimento]
-name='Desenvolvimento'
-translate=false
+name='X-VoidBR-Desenvolvimento.directory'
+translate=true
 categories=['Development']
 
 [org/gnome/desktop/app-folders/folders/voidbr-jogos]
-name='Jogos'
-translate=false
+name='X-VoidBR-Jogos.directory'
+translate=true
 categories=['Game']
 
 [org/gnome/desktop/app-folders/folders/voidbr-utilitarios]
-name='Utilitários'
-translate=false
+name='X-VoidBR-Utilitarios.directory'
+translate=true
 categories=['Utility']
 
 [org/gnome/desktop/app-folders/folders/voidbr-sistema]
-name='Sistema'
-translate=false
+name='X-VoidBR-Sistema.directory'
+translate=true
 categories=['System', 'Settings']
 
 # Categorias no início da grade, nesta ordem; os outros apps vêm depois, em ordem alfabética

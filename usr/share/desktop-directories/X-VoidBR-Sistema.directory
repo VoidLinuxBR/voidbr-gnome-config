@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-sistema da grade de apps do GNOME (voidbr-gnome-config)
+Name=Sistema
+Name[en]=System
+Name[es]=Sistema
+Name[fr]=Système
+Name[it]=Sistema
+Name[de]=System
+Name[ru]=Система
+Name[ja]=システム
+Name[ko]=시스템
+Name[zh_CN]=系统
+Name[zh_TW]=系統
+Icon=folder

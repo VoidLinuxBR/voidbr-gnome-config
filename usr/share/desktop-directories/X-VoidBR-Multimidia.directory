@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-multimidia da grade de apps do GNOME (voidbr-gnome-config)
+Name=Multimídia
+Name[en]=Multimedia
+Name[es]=Multimedia
+Name[fr]=Multimédia
+Name[it]=Multimedia
+Name[de]=Multimedia
+Name[ru]=Мультимедиа
+Name[ja]=マルチメディア
+Name[ko]=멀티미디어
+Name[zh_CN]=多媒体
+Name[zh_TW]=多媒體
+Icon=folder

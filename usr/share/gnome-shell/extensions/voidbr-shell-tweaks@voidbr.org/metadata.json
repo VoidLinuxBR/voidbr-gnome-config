@@ -3,7 +3,8 @@
   "name": "VoidBR Shell Tweaks",
   "description": "Ajustes do GNOME Shell do VoidBR Linux: relógio em duas linhas (hora e data), área de trabalho no login sem abrir a Visão Geral e indicador de áreas de trabalho em pontos.",
   "shell-version": ["46", "47", "48", "49", "50"],
+  "gettext-domain": "voidbr-shell-tweaks",
   "settings-schema": "org.gnome.shell.extensions.voidbr-shell-tweaks",
   "url": "https://github.com/voidlinuxbr/voidbr-gnome-config",
-  "version": 9
+  "version": 10
 }

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Directory
+# pasta voidbr-desenvolvimento da grade de apps do GNOME (voidbr-gnome-config)
+Name=Desenvolvimento
+Name[en]=Development
+Name[es]=Desarrollo
+Name[fr]=Développement
+Name[it]=Sviluppo
+Name[de]=Entwicklung
+Name[ru]=Разработка
+Name[ja]=開発
+Name[ko]=개발
+Name[zh_CN]=开发
+Name[zh_TW]=開發
+Icon=folder
