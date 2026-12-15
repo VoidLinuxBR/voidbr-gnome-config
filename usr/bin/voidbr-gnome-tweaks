@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: sáb 12 dez 2026 09:30:00 -04
+#   Altered: ter 15 dez 2026 12:54:18 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -57,6 +57,14 @@
 #     passam a seguir o idioma: gravam o nome de um .directory
 #     (/usr/share/desktop-directories/X-VoidBR-*.directory) com translate=true, como
 #     as pastas do próprio GNOME. Parâmetros *_ viram *_args (o _ é o gettext).
+#   - v1.13 (2026-12-15): Modo de configuração e perfis (voidbr_modo_ui, do
+#     voidbr-utils): botão "👤 Usuário" (configuração própria: as atualizações
+#     dos pacotes não mexem na pasta; pode restaurar a guardada), botão
+#     "🗂️ Perfis" (salvar/carregar perfis e restaurar backups) e o modo na
+#     barra de status.
+#     "↩️ Padrão VoidBR", "🧭 Clássico" (conta como VoidBR) e "🔵 Padrão GNOME"
+#     marcam o modo ao Aplicar (antes de gravar; ao sair do modo Usuário, a
+#     configuração dele é guardada).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -120,7 +128,7 @@ gettext.bindtextdomain("voidbr-gnome-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-gnome-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.12"
+VERSAO = "1.13"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -1080,6 +1088,13 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             rolagem.set_child(fabrica())
             self.indice_aba[chave] = self.abas.append_page(rolagem, Gtk.Label(label=rotulo))
         sys.path.insert(0, "/usr/lib/voidbr")
+        # modo de configuração (VoidBR / Padrão / Usuário) e perfis: vêm do voidbr-utils
+        try:
+            import voidbr_modo_ui
+            self.modo_ui = voidbr_modo_ui
+        except ImportError:
+            self.modo_ui = None  # voidbr-utils antigo: o app segue sem o modo
+        self.modo_pendente = None
         # aba "Idioma e região": vem do voidbr-utils (só aparece se ele estiver instalado);
         # cada parte tem o próprio botão, o ✅ Aplicar daqui não mexe nela
         try:
@@ -1133,6 +1148,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.b_aplicar = Gtk.Button(label=_("✅ Aplicar"))
         self.b_aplicar.add_css_class("botao-verde")
         self.b_aplicar.connect("clicked", self.ao_clicar_aplicar)
+        if self.modo_ui:
+            linha.append(self.modo_ui.criar_botao_usuario(self, "GNOME", self.ao_mudar_modo))
+            if hasattr(self.modo_ui, "criar_botao_perfis"):  # voidbr-utils antigo não tem
+                linha.append(self.modo_ui.criar_botao_perfis(self, self.ao_mudar_modo))
         for b in (b_gnome, b_classico, b_voidbr, self.b_aplicar):
             linha.append(b)
         caixa.append(linha)
@@ -1502,18 +1521,27 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.l_fixo.set_text(os.path.basename(caminho) if caminho else _("— nenhum (slideshow) —"))
 
     def recarregar(self):
+        self.modo_pendente = None
         self.antes = valores_atuais()
         self.mostrar(self.antes)
         self.mostrar_papel(papel_ler())
         self.status(_("✔ Configurações atuais carregadas."))
 
+    def ao_mudar_modo(self, texto):
+        # botões "👤 Usuário" e "🗂️ Perfis": a configuração pode ter mudado
+        self.recarregar()
+        self.status(texto)
+
     def status(self, texto):
+        if self.modo_ui:
+            texto = "%s\n%s" % (texto, self.modo_ui.texto_status("GNOME"))
         self.label_status.set_text(texto)
 
     # ----- botões -----
 
     def ao_clicar_voidbr(self, *_args):
         self.mostrar(valores_voidbr())
+        self.modo_pendente = "voidbr"
         self.fav_voidbr = True
         p = dict(self.papel)
         p.update({"WALLPAPER_DIR": PAPEL_PASTA_VOIDBR, "DISABLED": "no", "INTERVAL": "60",
@@ -1537,6 +1565,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             dlg.choose(self, None, None)
             return
         self.mostrar(valores_classico())
+        self.modo_pendente = "voidbr"
         self.fav_voidbr = True
         self.status(_("🧭 Visual Clássico carregado (barra do GNOME no topo + Dash to Dock). "
                     "Clique em ✅ Aplicar."))
@@ -1555,6 +1584,7 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             try:
                 if d.choose_finish(res) == 1:
                     self.mostrar(valores_gnome())
+                    self.modo_pendente = "padrao"
                     self.fav_voidbr = False
                     self.status(_("🔵 Valores padrão do GNOME carregados. Clique em ✅ Aplicar."))
             except GLib.Error:
@@ -1562,6 +1592,14 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         dlg.choose(self, None, resposta)
 
     def ao_clicar_aplicar(self, *_args):
+        # botão de padrão: marca o modo ANTES de gravar (ao sair do modo Usuário,
+        # o voidbr-modo guarda a configuração dele, que ainda está intacta)
+        if self.modo_pendente and self.modo_ui:
+            ok, msg = self.modo_ui.marcar(self.modo_pendente)
+            if not ok:
+                self.status("⚠️ " + msg)
+                return
+        self.modo_pendente = None
         # a tela de login (aba do voidbr-sddm-themes) vai junto no mesmo Aplicar
         pendente = getattr(self.aba_login, "pendente", None)  # aba antiga não tem
         if pendente is not None and pendente():
