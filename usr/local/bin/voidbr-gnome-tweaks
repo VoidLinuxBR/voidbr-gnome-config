@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: ter 15 dez 2026 12:54:18 -04
+#   Altered: qua 16 dez 2026 07:03:41 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -65,6 +65,14 @@
 #     "↩️ Padrão VoidBR", "🧭 Clássico" (conta como VoidBR) e "🔵 Padrão GNOME"
 #     marcam o modo ao Aplicar (antes de gravar; ao sair do modo Usuário, a
 #     configuração dele é guardada).
+#   - v2.0 (2026-12-16): As mesmas abas dos outros voidbr-*-tweaks: 🪟 Janelas
+#     (botões, que saem da Aparência; foco segue o mouse; levantar a janela em
+#     foco; centralizar as novas; encaixar nas bordas), ⌨️ Teclado, mouse e
+#     touchpad (Num Lock, repetição, toque para clicar, rolagem natural, desligar
+#     enquanto digita e velocidade) e 🗂️ Áreas de trabalho (automáticas ou
+#     número fixo, só no monitor principal). Tudo pelo gsettings; os padrões vêm
+#     do override do VoidBR e dos .gschema.xml, como o resto do app. Os números
+#     ao lado das barras de ajuste aparecem desde o início.
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -128,7 +136,7 @@ gettext.bindtextdomain("voidbr-gnome-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-gnome-tweaks")
 _ = gettext.gettext
 
-VERSAO = "1.13"
+VERSAO = "2.0"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -158,6 +166,9 @@ S_FORGE = "org.gnome.shell.extensions.forge"
 S_PASTAS = "org.gnome.desktop.app-folders"
 S_PASTA = "org.gnome.desktop.app-folders.folder"
 S_MUTTER = "org.gnome.mutter"
+S_TECLADO = "org.gnome.desktop.peripherals.keyboard"
+S_TOUCH = "org.gnome.desktop.peripherals.touchpad"
+S_MOUSE = "org.gnome.desktop.peripherals.mouse"
 FRACIONARIA = "scale-monitor-framebuffer"  # recurso do Mutter: escalas quebradas no Wayland
 DC_NOME = "org.gnome.Mutter.DisplayConfig"
 DC_CAMINHO = "/org/gnome/Mutter/DisplayConfig"
@@ -230,6 +241,47 @@ POSICOES = [("BOTTOM", _("⬇️ Embaixo")), ("TOP", _("⬆️ Em cima")),
             ("LEFT", _("⬅️ Esquerda")), ("RIGHT", _("➡️ Direita"))]
 COMPRIMENTOS = [(-1, _("Dinâmico (do tamanho do conteúdo)")), (100, _("Tela inteira"))]
 ESTILOS = [("prefer-dark", _("🌙 Escuro")), ("default", _("☀️ Claro"))]
+FOCOS = [("click", _("Só ao clicar")), ("sloppy", _("Ao passar o mouse sobre a janela")),
+         ("mouse", _("Sempre a janela sob o mouse"))]
+# chave do app -> (schema, chave do gsettings, reserva se o schema faltar).
+# A repetição do teclado é guardada pelo GNOME como intervalo em ms: o app mostra
+# vezes por segundo (repeticao_de / repeticao_para).
+CAMPOS_GS = {"foco": (S_WM, "focus-mode", "click"),
+             "levantar": (S_WM, "auto-raise", False),
+             "centralizar": (S_MUTTER, "center-new-windows", False),
+             "encaixar": (S_MUTTER, "edge-tiling", True),
+             "numlock": (S_TECLADO, "numlock-state", False),
+             "repeticao": (S_TECLADO, "repeat-interval", 30),
+             "atraso": (S_TECLADO, "delay", 500),
+             "toque": (S_TOUCH, "tap-to-click", True),
+             "natural": (S_TOUCH, "natural-scroll", True),
+             "digitando": (S_TOUCH, "disable-while-typing", True),
+             "velocidade": (S_TOUCH, "speed", 0.0),
+             "natural_mouse": (S_MOUSE, "natural-scroll", False),
+             "velocidade_mouse": (S_MOUSE, "speed", 0.0),
+             "areas_auto": (S_MUTTER, "dynamic-workspaces", True),
+             "areas_num": (S_WM, "num-workspaces", 4),
+             "areas_principal": (S_MUTTER, "workspaces-only-on-primary", False)}
+
+
+def repeticao_de(intervalo):
+    return max(1, round(1000 / max(1, int(intervalo))))
+
+
+def repeticao_para(por_segundo):
+    return max(1, round(1000 / max(1, int(por_segundo))))
+
+
+def _campos(fonte):
+    """Valores dos CAMPOS_GS lidos por fonte(schema, chave, reserva)."""
+    v = {}
+    for k, (schema, chave, reserva) in CAMPOS_GS.items():
+        val = fonte(schema, chave, reserva)
+        v[k] = reserva if val is None else val
+    v["repeticao"] = repeticao_de(v["repeticao"])
+    v["velocidade"] = round(float(v["velocidade"]), 1)
+    v["velocidade_mouse"] = round(float(v["velocidade_mouse"]), 1)
+    return v
 CORES = [("blue", _("🔵 Azul")), ("teal", _("🩵 Turquesa")), ("green", _("🟢 Verde")),
          ("yellow", _("🟡 Amarelo")), ("orange", _("🟠 Laranja")), ("red", _("🔴 Vermelho")),
          ("pink", _("🩷 Rosa")), ("purple", _("🟣 Roxo")), ("slate", _("⚪ Ardósia"))]
@@ -795,6 +847,7 @@ def valores_atuais():
         "cat_ordem": False,
         "escala": escala_atual(),
         "fracionaria": fracionaria_ligada(),
+        **_campos(lambda s, k, _r: ler(s, k)),
     }
 
 
@@ -832,7 +885,13 @@ def valores_voidbr():
         "cat_apps": apps_voidbr(),
         "cat_ordem": True,
         "fav_voidbr": True,
+        **_campos(lambda s, k, r: valor_override(s, k, _padrao_gs(s, k, r))),
     }
+
+
+def _padrao_gs(schema, chave, reserva):
+    v = padrao_upstream(schema, chave)
+    return reserva if v is None else v
 
 
 def valores_gnome():
@@ -864,6 +923,7 @@ def valores_gnome():
         "categorias": {c: False for c, *_resto in CATEGORIAS},
         "cat_apps": None,
         "cat_ordem": True,
+        **_campos(_padrao_gs),
     }
 
 
@@ -943,6 +1003,23 @@ def aplicar(v, antes):
         if mudou(k) and v[k]:
             gravar(schema, chave, v[k])
             feito.append(nome)
+
+    # --- janelas, teclado, mouse, touchpad e áreas de trabalho ---
+    nomes = {"foco": _("foco segue o mouse"), "levantar": _("levantar a janela em foco"),
+             "centralizar": _("centralizar janelas novas"), "encaixar": _("encaixar nas bordas"),
+             "numlock": "Num Lock", "repeticao": _("teclado"), "atraso": _("teclado"),
+             "toque": "touchpad", "natural": "touchpad", "digitando": "touchpad",
+             "velocidade": "touchpad", "natural_mouse": "mouse", "velocidade_mouse": "mouse",
+             "areas_auto": _("áreas de trabalho"), "areas_num": _("áreas de trabalho"),
+             "areas_principal": _("áreas de trabalho")}
+    for k, (schema, chave, _reserva) in CAMPOS_GS.items():
+        if mudou(k):
+            valor = repeticao_para(v[k]) if k == "repeticao" else v[k]
+            if gravar(schema, chave, valor):
+                if k == "numlock":  # o GNOME só aplica o estado guardado se lembrar dele
+                    gravar(S_TECLADO, "remember-numlock-state", True)
+                if nomes[k] not in feito:
+                    feito.append(nomes[k])
 
     # --- escala da interface ---
     if mudou("fracionaria"):
@@ -1069,18 +1146,23 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         titulo = Gtk.Label(label=_("🛠️ VoidBR GNOME Tweaks"), xalign=0)
         titulo.add_css_class("titulo-app")
         caixa.append(titulo)
-        sub = Gtk.Label(label=_("Barra em ilhas, aparência, papel de parede, categorias, extensões "
-                              "e tempo do login"),
-                        xalign=0)
+        sub = Gtk.Label(label=_("Barra em ilhas, janelas, aparência, papel de parede, teclado, áreas "
+                                "de trabalho, categorias, extensões e tempo do login"),
+                        xalign=0, wrap=True)
         sub.add_css_class("subtitulo")
         caixa.append(sub)
 
         self.abas = Gtk.Notebook()
         self.abas.set_vexpand(True)
         self.indice_aba = {}
+        self.abas.set_scrollable(True)
         for chave, rotulo, fabrica in (("barra", _("🧱 Barra"), self._aba_barra),
+                                       ("janelas", _("🪟 Janelas"), self._aba_janelas),
                                        ("aparencia", _("🎨 Aparência"), self._aba_aparencia),
                                        ("papel", _("🖼️ Papel de parede"), self._aba_papel),
+                                       ("teclado", _("⌨️ Teclado, mouse e touchpad"),
+                                        self._aba_teclado),
+                                       ("areas", _("🗂️ Áreas de trabalho"), self._aba_areas),
                                        ("categorias", _("📁 Categorias"), self._aba_categorias),
                                        ("extensoes", _("🧩 Extensões"), self._aba_extensoes),
                                        ("diagnostico", _("⏱️ Diagnóstico"), self._aba_diagnostico)):
@@ -1219,6 +1301,8 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         esc.set_draw_value(False)
         val = Gtk.Label(xalign=1, width_chars=6)
         esc.connect("value-changed", lambda e: val.set_text(f"{int(e.get_value())}{sufixo}"))
+        # o rótulo já nasce com o valor: no mínimo, set_value() não dispara o sinal
+        val.set_text(f"{int(esc.get_value())}{sufixo}")
         g.attach(esc, 1, g._linha, 1, 1)
         g.attach(val, 2, g._linha, 1, 1)
         self._avanca(g, dica)
@@ -1272,10 +1356,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         self.w_estilo = self._lista(g, _("Estilo"), ESTILOS)
         self.w_cor = self._lista(g, _("Cor de destaque"), CORES,
                                  _("a mesma de Configurações › Aparência"))
-        self._secao(g, _("Fontes e janelas"))
+        self._secao(g, _("Fontes"))
         self.w_fonte = self._botao_fonte(g, _("Fonte da interface"))
         self.w_fonte_mono = self._botao_fonte(g, _("Fonte monoespaçada"))
-        self.w_botoes = self._lista(g, _("Botões da janela"), BOTOES_JANELA)
         self._secao(g, _("Tamanho"))
         self.w_escala = self._lista(g, _("Escala da interface"), [],
                                     _("Aumenta tudo na tela (útil em telas de alta resolução). Só "
@@ -1286,6 +1369,60 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                                          "Aplicar, as escalas novas entram na lista (se não "
                                          "entrarem, saia e entre de novo). Apps antigos (X11) "
                                          "podem ficar um pouco borrados."))
+        return g
+
+    def _aba_janelas(self):
+        g = self._grade(_("Barra de título"))
+        self.w_botoes = self._lista(g, _("Botões da janela"), BOTOES_JANELA)
+        self._secao(g, _("Foco"))
+        self.w_foco = self._lista(g, _("Foco segue o mouse"), FOCOS,
+                                  _("qual janela recebe o teclado"))
+        self.w_levantar = self._chave(g, _("Levantar a janela em foco"),
+                                      _("Com o foco seguindo o mouse, a janela vem para a frente "
+                                        "depois de meio segundo."))
+        self._secao(g, _("Posição"))
+        self.w_centralizar = self._chave(g, _("Abrir as janelas novas no centro"))
+        self.w_encaixar = self._chave(g, _("Encaixar nas bordas"),
+                                      _("Arrastar a janela até a borda ocupa meia tela; até o "
+                                        "topo, maximiza."))
+        return g
+
+    def _aba_teclado(self):
+        g = self._grade(_("Teclado"))
+        self._aviso(g, _("ℹ️ O layout do teclado é o do sistema, o mesmo do terminal e da tela "
+                         "de login: troque na aba 🌐 Idioma e região."))
+        self.w_numlock = self._chave(g, _("Num Lock ligado ao entrar"),
+                                     _("O GNOME lembra a última posição da tecla: se você "
+                                       "desligar, ele entra desligado da próxima vez."))
+        self.w_repeticao = self._escala(g, _("Velocidade de repetição"), 10, 60, "/s",
+                                        _("Quantas vezes por segundo a tecla segurada se repete."))
+        self.w_atraso = self._escala(g, _("Espera antes de repetir"), 150, 1000, " ms")
+        self._secao(g, _("Touchpad"))
+        self.w_toque = self._chave(g, _("Toque para clicar"))
+        self.w_natural = self._chave(g, _("Rolagem natural"),
+                                     _("O conteúdo acompanha os dedos, como no celular."))
+        self.w_digitando = self._chave(g, _("Desligar enquanto digita"),
+                                       _("Evita clique sem querer com a palma da mão."))
+        self.w_velocidade = self._escala(g, _("Velocidade do ponteiro"), -10, 10, "",
+                                         _("0 é o padrão."))
+        self._secao(g, _("Mouse"))
+        self.w_natural_mouse = self._chave(g, _("Rolagem natural"))
+        self.w_velocidade_mouse = self._escala(g, _("Velocidade do ponteiro"), -10, 10, "",
+                                               _("0 é o padrão."))
+        return g
+
+    def _aba_areas(self):
+        g = self._grade(_("Áreas de trabalho"))
+        self.w_areas_auto = self._chave(g, _("Áreas automáticas"),
+                                        _("Ligado: o GNOME cria e apaga as áreas sozinho, sempre "
+                                          "com uma vazia no fim."))
+        self.w_areas_num = self._escala(g, _("Quantidade de áreas"), 1, 12, "",
+                                        _("Vale com as áreas automáticas desligadas."))
+        self.w_areas_auto.connect("notify::active", lambda sw, _p: self.w_areas_num.set_sensitive(
+            not sw.get_active()))
+        self.w_areas_principal = self._chave(g, _("Só no monitor principal"),
+                                             _("Os outros monitores ficam fixos ao trocar de "
+                                               "área."))
         return g
 
     def _preencher_escalas(self, atual):
@@ -1458,6 +1595,15 @@ class JanelaTweaks(Gtk.ApplicationWindow):
                                       else None))
         if v.get("fracionaria") is not None:
             self.w_fracionaria.set_active(v["fracionaria"])
+        _escolha(self.w_foco, FOCOS, v["foco"])
+        for k in ("levantar", "centralizar", "encaixar", "numlock", "toque", "natural",
+                  "digitando", "natural_mouse", "areas_auto", "areas_principal"):
+            getattr(self, "w_" + k).set_active(v[k])
+        for k in ("repeticao", "atraso", "areas_num"):
+            getattr(self, "w_" + k).set_value(v[k])
+        self.w_velocidade.set_value(round(v["velocidade"] * 10))
+        self.w_velocidade_mouse.set_value(round(v["velocidade_mouse"] * 10))
+        self.w_areas_num.set_sensitive(not v["areas_auto"])
 
     @staticmethod
     def _set_fonte(botao, texto):
@@ -1497,6 +1643,14 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             "fav_voidbr": self.fav_voidbr,
             "escala": self._valor_dd(self.w_escala),
             "fracionaria": self.w_fracionaria.get_active(),
+            "foco": self._valor_dd(self.w_foco),
+            **{k: getattr(self, "w_" + k).get_active()
+               for k in ("levantar", "centralizar", "encaixar", "numlock", "toque", "natural",
+                         "digitando", "natural_mouse", "areas_auto", "areas_principal")},
+            **{k: int(getattr(self, "w_" + k).get_value())
+               for k in ("repeticao", "atraso", "areas_num")},
+            "velocidade": round(self.w_velocidade.get_value() / 10, 1),
+            "velocidade_mouse": round(self.w_velocidade_mouse.get_value() / 10, 1),
         }
 
     def mostrar_papel(self, c):
@@ -1745,8 +1899,9 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         sobre = Gtk.AboutDialog(transient_for=self, modal=True)
         sobre.set_program_name("VoidBR GNOME Tweaks")
         sobre.set_version(VERSAO)
-        sobre.set_comments(_("Ajustes do GNOME do VoidBR:\nbarra em ilhas, aparência, papel de "
-                           "parede,\ncategorias, extensões e tempo do login."))
+        sobre.set_comments(_("Ajustes do GNOME do VoidBR:\nbarra em ilhas, janelas, aparência,\n"
+                             "papel de parede, teclado, áreas de trabalho,\ncategorias, extensões "
+                             "e tempo do login."))
         sobre.set_authors(["Vilmar Catafesta <vcatafesta@gmail.com>"])
         sobre.set_copyright("© 2026 Vilmar Catafesta")
         sobre.set_website("https://voidbr.org")
@@ -1774,7 +1929,7 @@ def main():
         print(f"voidbr-gnome-tweaks {VERSAO}")
         return 0
     if "--help" in args or "-h" in args:
-        print(_("Uso: voidbr-gnome-tweaks [--aba barra|aparencia|papel|categorias|extensoes|diagnostico|regiao|login]\n"
+        print(_("Uso: voidbr-gnome-tweaks [--aba barra|janelas|aparencia|papel|teclado|areas|categorias|extensoes|diagnostico|regiao|login]\n"
               "                           [--padrao-voidbr | --padrao-classico | --padrao-gnome]"))
         return 0
     if "--padrao-voidbr" in args or "--padrao-gnome" in args or "--padrao-classico" in args:
