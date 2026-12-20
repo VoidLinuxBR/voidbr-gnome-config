@@ -3,7 +3,7 @@
 #
 #   voidbr-gnome-tweaks
 #   Created: qui 05 nov 2026 00:40:00 -04
-#   Altered: qua 16 dez 2026 07:03:41 -04
+#   Altered: dom 20 dez 2026 06:51:45 -04
 #
 #   Copyright (c) 2026, Vilmar Catafesta <vcatafesta@gmail.com>
 #   Copyright (c) 2026, VoidLinuxBR Team
@@ -73,6 +73,10 @@
 #     número fixo, só no monitor principal). Tudo pelo gsettings; os padrões vêm
 #     do override do VoidBR e dos .gschema.xml, como o resto do app. Os números
 #     ao lado das barras de ajuste aparecem desde o início.
+#   - v2.1 (2026-12-20): Aba "Tela de login": Testar e Aplicar próprios na barra
+#     de baixo, só nessa aba; a barra daqui (Usuário, Perfis, Padrão…, Aplicar)
+#     some lá, como no "Idioma e região". O ✅ Aplicar geral não troca mais a tela
+#     de login (com o voidbr-sddm-themes 1.6 e o voidbr-utils 1.3).
 #
 #   Redistribution and use in source and binary forms, with or without
 #   modification, are permitted provided that the following conditions
@@ -136,7 +140,7 @@ gettext.bindtextdomain("voidbr-gnome-tweaks", "/usr/share/locale")
 gettext.textdomain("voidbr-gnome-tweaks")
 _ = gettext.gettext
 
-VERSAO = "2.0"
+VERSAO = "2.1"
 APP_ID = "org.voidbr.GnomeTweaks"
 
 CONFIG = os.environ.get("XDG_CONFIG_HOME") or os.path.expanduser("~/.config")
@@ -1196,10 +1200,10 @@ class JanelaTweaks(Gtk.ApplicationWindow):
             sys.path.insert(0, "/usr/lib/voidbr")
             import voidbr_sddm_aba
             rolagem = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER)
-            try:
+            try:  # Testar e Aplicar próprios, na barra de baixo (só nesta aba)
+                self.aba_login = voidbr_sddm_aba.criar_aba(self, barra_fora=True)
+            except TypeError:  # voidbr-sddm-themes antigo: o ✅ Aplicar geral troca a tela de login
                 self.aba_login = voidbr_sddm_aba.criar_aba(self, com_botao=False)
-            except TypeError:  # voidbr-sddm-themes antigo: a aba vem com o botão próprio
-                self.aba_login = voidbr_sddm_aba.criar_aba(self)
             rolagem.set_child(self.aba_login)
             self.indice_aba["login"] = self.abas.append_page(
                 rolagem, Gtk.Label(label=_("🔐 Tela de login")))
@@ -1237,9 +1241,18 @@ class JanelaTweaks(Gtk.ApplicationWindow):
         for b in (b_gnome, b_classico, b_voidbr, self.b_aplicar):
             linha.append(b)
         caixa.append(linha)
-        # na aba "Idioma e região" cada parte tem o próprio botão: a barra daqui some lá
+        # aba "Tela de login": Testar e Aplicar próprios, aqui embaixo, só nessa aba
+        pag_login = self.indice_aba.get("login")
+        if self.aba_login is not None and hasattr(self.aba_login, "instalar"):
+            self.aba_login.instalar(self.abas, pag_login, caixa)
+        else:
+            pag_login = None  # aba antiga: o ✅ Aplicar daqui troca a tela de login
+        # nas abas "Idioma e região" e "Tela de login" os botões são outros: a barra daqui some
         try:
-            voidbr_regiao_aba.esconder_na_aba(self.abas, self.indice_aba.get("regiao"), linha)
+            paginas = [self.indice_aba.get("regiao"), pag_login]
+            if tuple(int(x) for x in getattr(voidbr_regiao_aba, "VERSAO", "0").split(".")) < (1, 3):
+                paginas = self.indice_aba.get("regiao")  # voidbr-utils antigo: só uma aba
+            voidbr_regiao_aba.esconder_na_aba(self.abas, paginas, linha)
         except (NameError, AttributeError):
             pass  # sem a aba, ou voidbr-utils antigo
 
